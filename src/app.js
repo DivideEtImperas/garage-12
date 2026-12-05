@@ -915,13 +915,18 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)controls.forEach(stop);});
 })();
 
-// Use a local illustration when a local photograph has not been supplied.
+// Prefer a local photo if supplied; keep the original photograph online otherwise.
 (() => {
-  const photo = document.querySelector('.hero-lab__car');
+  const photo = document.querySelector('[data-photo-url]');
   if (!photo) return;
-  photo.addEventListener('error', () => {
-    if (!photo.src.endsWith('hero-car.svg')) photo.src = 'assets/hero-car.svg';
-  });
+  const message = document.querySelector('.hero-lab__photo-fallback');
+  const fail = () => { photo.hidden = true; message.hidden = false; };
+  photo.addEventListener('error', fail);
+  photo.addEventListener('load', () => { photo.hidden = false; message.hidden = true; });
+  const local = new Image();
+  local.onload = () => { photo.src = 'assets/hero-car.jpg'; };
+  local.src = 'assets/hero-car.jpg';
+  if (photo.complete && !photo.naturalWidth) fail();
 })();
 
 /* v1.3.6 — shared service stand */

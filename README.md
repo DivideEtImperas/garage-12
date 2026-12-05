@@ -162,3 +162,7 @@ node tests/check.mjs
 - Временно используется локальная SVG-иллюстрация автомобиля: фотографию скачать не удалось (DNS). Для замены сохраните фото в assets/hero-car.webp, обновите src и alt в index.html, добавьте атрибуцию и уберите временную метку.
 - Повторная проверка: tests/quality.py (Python + Playwright, путь Chromium /usr/bin/chromium; ресурсы встроены в тестовую страницу из-за запрета file://). Результат tests/quality-results.json.
 - Старые отчёты и скриншоты относятся к предыдущим версиям. Lighthouse, Safari/Firefox, реальные устройства и полный аудит доступности не проверены. Canonical и sitemap отложены до выбора домена; форма остаётся демонстрационной.
+
+
+## v1.3.9 — Porsche
+Возвращена фотография Porsche 911 Targa 4 из v1.3.7. Автор Aos.1905, CC BY-SA 4.0. Источник: https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_4_(992)_(front_three-quarter_view)_in_Osaka.jpg . Загрузка файла в среде разработки недоступна; фото подключено онлайн. Для локальной работы сохраните оригинал как src/assets/hero-car.jpg. Исправления v1.3.8 сохранены.
