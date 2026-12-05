@@ -4348,3 +4348,11 @@ body { min-width:0; }
 @media (max-width:600px) {#services .services__grid {grid-template-columns:minmax(0,1fr);}}
 #services .scope__line {stroke-dasharray:none;}
 #services .scope.is-running .scope__line {stroke-dasharray:480;}
+
+/* v1.3.5 — dashboard warning lamp, same service-card layout */
+#services .check-lab__photo {position:relative;display:block;width:100%;aspect-ratio:2/1;overflow:hidden;border-radius:4px;background:#141719;}
+#services .check-lab__photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 57%;}
+#services .check-lab__on {opacity:0;transition:opacity .15s ease;}
+#services .check-lab.is-running .check-lab__on {opacity:1;}
+#services .check-lab.is-running .unit-lab__head [data-lab-status] {color:#ffbd27;}
+@media (prefers-reduced-motion:reduce) {#services .check-lab__on {transition:none;}}
