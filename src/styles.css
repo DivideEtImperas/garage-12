@@ -4375,3 +4375,12 @@ body { min-width:0; }
 .vehicle-stand .scope.is-running .scope__line {stroke-dasharray:480;}
 .stand-hint {padding:10px 16px 14px;color:#bdb9b0;font-size:12px;line-height:1.5;}
 @media(prefers-reduced-motion:reduce){.vehicle-stand .check-lab__on{transition:none;}}
+
+/* v1.3.7 — calculator vehicle illustrations */
+.vehicle__body { grid-template-columns: 72px minmax(0, 1fr); column-gap: 10px; height:100%; min-height: 100px; }
+.vehicle__icon { width:72px; height:44px; color:#626a70; }
+.vehicle__icon svg { width:72px; height:auto; overflow:visible; transition:transform .22s ease; }
+.vehicle:hover .vehicle__icon svg { transform:translateY(-2px); }
+.vehicle input:checked + .vehicle__body .vehicle__icon { color:var(--accent-deep); }
+@media (max-width:380px) { .vehicle__body { grid-template-columns:60px minmax(0,1fr); column-gap:8px; } .vehicle__icon,.vehicle__icon svg { width:60px; } }
+@media (prefers-reduced-motion:reduce) { .vehicle__icon svg {transition:none;} .vehicle:hover .vehicle__icon svg {transform:none;} }
