@@ -4215,3 +4215,20 @@ a.contact__value:hover {
 /* Keep the old decorative stamp out of the interactive controls. */
 .approach__visual:has(.brake-demo) .assembly__stamp { display: none; }
 @media (prefers-reduced-motion: reduce) { .brake-demo__spin { transform: none !important; } }
+
+/* Brake interaction lives directly in service 03. */
+.service--brake { grid-column: span 2; }
+.service--brake .brake-demo { margin: 16px 0; border-radius: 12px; overflow: hidden; background: #101113; color: #f1ede4; }
+.service--brake .brake-demo__stage { max-height: 390px; aspect-ratio: 1.16; }
+.brake-demo__spin img { width:100%; height:100%; display:block; object-fit:contain; filter:brightness(1.95) contrast(1.06); }
+.brake-demo__caliper img { width:100%; height:100%; display:block; object-fit:contain; }
+.brake-demo__disc { width:auto; height:88%; max-width:76%; left:50%; translate:-59% -50%; }
+.brake-demo__caliper { width:27%; height:84%; right:8%; }
+.brake-demo__heat { background:radial-gradient(circle closest-side,transparent 0 59%,#9f0800 62%,#ff2108 73%,#ff4821 88%,#d51400 97%,transparent 100%); }
+.service--brake .brake-demo__hint { color:#bdb9b0; margin:0; }
+.service--brake .brake-demo__controls button { color:#f1ede4; }
+.service--brake .brake-demo__controls button[aria-pressed=true] { color:#101113; }
+@media(max-width:767px){.service--brake{grid-column:auto}.service--brake .brake-demo__stage{max-height:none;}}
+.service--brake .brake-demo__stage { max-height: none; }
+.brake-demo__disc { width:76%; height:auto; left:7%; translate:0 -50%; }
+.brake-demo__caliper { right:5%; }

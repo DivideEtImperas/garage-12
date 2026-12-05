@@ -827,8 +827,8 @@
       const previousSpeed = speed;
       if (mode === "drive") speed = Math.min(780, speed + 320 * dt);
       else if (mode === "brake") speed = Math.max(0, speed - 320 * dt);
-      else speed = Math.max(0, speed - 85 * dt);
-      if (mode === "brake" && previousSpeed > 0) heat = Math.min(1, heat + previousSpeed / 780 * dt * .95);
+      else speed = Math.max(0, speed - 30 * dt);
+      if (mode === "brake" && previousSpeed > 0) heat = Math.min(1, heat + previousSpeed / 780 * dt * 1.6);
       else heat = Math.max(0, heat - dt * .13);
       angle = (angle + speed * 6 * dt) % 360;
       paint();
