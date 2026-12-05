@@ -1,0 +1,51 @@
+name: Test and deploy portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright beautifulsoup4 pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Fetch and verify original Porsche photo
+        run: |
+          if [ ! -s src/assets/hero-car.jpg ]; then
+            curl --fail --location --retry 3 --max-time 90 --user-agent 'Garage12-Portfolio/1.4 (GitHub Pages build)' 'https://upload.wikimedia.org/wikipedia/commons/d/da/Porsche_911_Targa_4_%28992%29_%28front_three-quarter_view%29_in_Osaka.jpg' -o src/assets/hero-car.jpg
+          fi
+          python -c "from PIL import Image; im=Image.open('src/assets/hero-car.jpg'); assert im.format=='JPEG'; im.verify()"
+      - name: Verify source and functional tests
+        run: |
+          node --check src/app.js
+          export CHROMIUM_PATH=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          python tests/quality.py
+          python tests/release.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: src
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

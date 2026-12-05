@@ -4391,3 +4391,10 @@ body { min-width:0; }
   #services .check-lab:hover .check-lab__on,
   .vehicle-stand .check-lab:hover .check-lab__on {opacity:1;}
 }
+
+/* Release: explicit portfolio status and safe no-JS fallback */
+.demo-notice { padding: 10px var(--gutter); background:#D8FF45; color:#101113; text-align:center; font-size:12px; font-weight:600; }
+.hero-lab__license {position:absolute;bottom:5px;right:8px;z-index:3;font-size:10px;color:#fff;background:#101113;padding:3px 6px;}
+.hero-lab__photo-fallback {inset:auto 8px 26px; background:#101113e8;padding:5px;font-size:11px;}
+html:not(.js) .booking-form {display:none;}
+@media(max-width:980px){html:not(.js) .site-nav{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;padding:0;display:block;}html:not(.js) .site-nav__list{display:flex;flex-wrap:wrap;gap:8px;}html:not(.js) .site-nav__mobile{display:none;}html:not(.js) .header__bar{height:auto;flex-wrap:wrap;}}

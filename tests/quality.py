@@ -1,9 +1,9 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import json, base64, re, mimetypes
+import json, base64, re, mimetypes, os
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); page=b.new_page(reduced_motion='reduce',viewport={'width':1440,'height':900}); errors=[]; requests=[]; page.on('pageerror',lambda e: errors.append(str(e))); page.on('request',lambda r: requests.append(r.url) if r.url.startswith(('http:','https:')) else None);html=(root/'src/index.html').read_text();html=re.sub(r'<link[^>]*href="styles.css"[^>]*>',lambda m:'<style>'+(root/'src/styles.css').read_text()+'</style>',html);html=re.sub(r'<script[^>]*src="app.js"[^>]*></script>',lambda m:'<script>'+(root/'src/app.js').read_text()+'</script>',html); 
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); page=b.new_page(reduced_motion='reduce',viewport={'width':1440,'height':900}); errors=[]; requests=[]; page.on('pageerror',lambda e: errors.append(str(e))); page.on('request',lambda r: requests.append(r.url) if r.url.startswith(('http:','https:')) else None);html=(root/'src/index.html').read_text();html=re.sub(r'<link[^>]*href="styles.css"[^>]*>',lambda m:'<style>'+(root/'src/styles.css').read_text()+'</style>',html);html=re.sub(r'<script[^>]*src="app.js"[^>]*></script>',lambda m:'<script>'+(root/'src/app.js').read_text()+'</script>',html); 
  for asset in (root/'src/assets').iterdir():
   html=html.replace('assets/'+asset.name,'data:'+mimetypes.guess_type(asset.name)[0]+';base64,'+base64.b64encode(asset.read_bytes()).decode())
  page.set_content(html);page.wait_for_timeout(300)
@@ -16,3 +16,5 @@ with sync_playwright() as p:
  for link in page.locator('[data-open-stand]').all():
   key=link.get_attribute('data-open-stand');link.click();results['stand'][key]=page.locator(f'[data-stand-panel="{key}"]').is_visible()
  results['broken_images']=page.evaluate('''()=>[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.getAttribute('src'))''');results['errors']=errors;results['external_requests']=requests;print(json.dumps(results,ensure_ascii=False,indent=2));(root/'tests/quality-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2));b.close()
+
+assert results["combinations"]["tested"]==1024 and not results["combinations"]["failures"] and all(results["viewports"].values()) and all(results["stand"].values()) and results["race_empty"] and results["check_hover"] and results["check_off"] and not results["broken_images"] and not results["errors"], results

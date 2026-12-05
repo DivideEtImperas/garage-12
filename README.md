@@ -166,3 +166,6 @@ node tests/check.mjs
 
 ## v1.3.9 — Porsche
 Возвращена фотография Porsche 911 Targa 4 из v1.3.7. Автор Aos.1905, CC BY-SA 4.0. Источник: https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_4_(992)_(front_three-quarter_view)_in_Osaka.jpg . Загрузка файла в среде разработки недоступна; фото подключено онлайн. Для локальной работы сохраните оригинал как src/assets/hero-car.jpg. Исправления v1.3.8 сохранены.
+
+## v1.4.0 — подготовка к GitHub Pages
+См. [RELEASE.md](RELEASE.md): инструкция, результаты тестов и ограничения.

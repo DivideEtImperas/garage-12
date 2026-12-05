@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ГАРАЖ 12 — независимая автомастерская в Москве. Диагностика, ТО и ремонт с прозрачной сметой. Рассчитайте стоимость работ по классу автомобиля и запишитесь на сервис.">
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#101113">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ГАРАЖ 12 — ремонт с точным расчётом">
@@ -12,19 +13,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    "name": "ГАРАЖ 12",
-    "description": "Независимая автомастерская: диагностика, техническое обслуживание и ремонт автомобилей.",
-    "telephone": "+7 495 120-12-12",
-    "email": "hello@garage12.ru",
-    "areaServed": "Москва",
-    "priceRange": "₽₽",
-    "openingHours": "Mo-Sa 09:00-21:00"
-  }
-  </script>
+  
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -49,16 +38,16 @@
           <li><a class="site-nav__link" href="#contacts" data-nav-link>Контакты</a></li>
         </ul>
         <div class="site-nav__mobile">
-          <a class="site-nav__phone" href="tel:+74951201212">+7 (495) 120-12-12</a>
+          <span class="site-nav__phone">+7 (495) 120-12-12</span>
           <a class="btn btn--primary" href="#contacts">Записаться на сервис</a>
         </div>
       </nav>
 
       <div class="header__actions">
-        <a class="header__phone" href="tel:+74951201212">
+        <span class="header__phone">
           <span class="header__phone-label">Пн–Сб, 09:00–21:00</span>
           <span class="header__phone-number">+7 (495) 120-12-12</span>
-        </a>
+        </span>
         <a class="btn btn--small btn--primary header__cta" href="#contacts">Записаться</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
           <span class="menu-toggle__label">Меню</span>
@@ -69,6 +58,7 @@
   </header>
 
   <main id="main">
+    <aside class="demo-notice" aria-label="Статус сайта">Демонстрационный проект для портфолио · цены, контакты и характеристики условные · заявки не отправляются.</aside>
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__ambient" aria-hidden="true">
         <span class="hero__ghost">12</span>
@@ -109,7 +99,7 @@
             <div class="hero-lab" data-hero-lab>
               <div class="hero-lab__stage">
                 <span class="hero-lab__code">G12 / VEHICLE SCAN <br> <small>ИНТЕРАКТИВНАЯ МОДЕЛЬ</small></span>
-                <img class="hero-lab__car" src="https://upload.wikimedia.org/wikipedia/commons/d/da/Porsche_911_Targa_4_%28992%29_%28front_three-quarter_view%29_in_Osaka.jpg" data-photo-url="https://upload.wikimedia.org/wikipedia/commons/d/da/Porsche_911_Targa_4_%28992%29_%28front_three-quarter_view%29_in_Osaka.jpg" alt="Porsche 911 Targa 4, фотография автомобиля" width="960" height="540" referrerpolicy="no-referrer"><p class="hero-lab__photo-fallback" hidden>Фото недоступно. Подключите интернет.</p><a class="hero-lab__credit" href="https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_4_(992)_(front_three-quarter_view)_in_Osaka.jpg" target="_blank" rel="noopener">Фото: Aos.1905 · CC BY-SA 4.0</a>
+                <img class="hero-lab__car" src="assets/hero-car.svg" data-photo-url="https://upload.wikimedia.org/wikipedia/commons/d/da/Porsche_911_Targa_4_%28992%29_%28front_three-quarter_view%29_in_Osaka.jpg" alt="Резервная иллюстрация автомобиля" width="960" height="540" referrerpolicy="no-referrer"><p class="hero-lab__photo-fallback" hidden>Резервная иллюстрация: фото Porsche недоступно.</p><a class="hero-lab__credit" href="https://commons.wikimedia.org/wiki/File:Porsche_911_Targa_4_(992)_(front_three-quarter_view)_in_Osaka.jpg" target="_blank" rel="noopener">Фото: Aos.1905</a><a class="hero-lab__license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
                 <div class="hero-lab__scan" aria-hidden="true"></div>
                 <a class="hero-lab__point" style="--x:13%;--y:51%" href="#service-engine" data-unit="engine" aria-label="Двигатель — перейти к услуге"><span>01</span></a>
                 <a class="hero-lab__point" style="--x:48%;--y:76%" href="#service-brakes" data-unit="brakes" aria-label="Тормоза — перейти к услуге"><span>02</span></a>
@@ -617,7 +607,7 @@
           <p class="section-kicker" data-reveal><span>05</span> Вопросы</p>
           <h2 class="section-title" id="faq-title" data-reveal>Коротко<br> о важном</h2>
           <p class="faq__lead" data-reveal>Не нашли ответ? Позвоните — не продадим лишнего, просто объясним.</p>
-          <a class="text-link" href="tel:+74951201212" data-reveal>+7 (495) 120-12-12 <span aria-hidden="true">↗</span></a>
+          <span class="text-link" data-reveal>+7 (495) 120-12-12 <span aria-hidden="true">↗</span></span>
         </div>
 
         <div class="faq__list" data-reveal>
@@ -689,12 +679,12 @@
           <address class="contact__details" data-reveal>
             <div class="contact__detail">
               <span class="contact__label">Телефон</span>
-              <a class="contact__value contact__value--big" href="tel:+74951201212">+7 (495) 120-12-12</a>
+              <span class="contact__value contact__value--big">+7 (495) 120-12-12</span>
               <span class="contact__sub">Пн–Сб, 09:00–21:00</span>
             </div>
             <div class="contact__detail">
               <span class="contact__label">Почта</span>
-              <a class="contact__value" href="mailto:hello@garage12.ru">hello@garage12.ru</a>
+              <span class="contact__value">hello@garage12.ru</span>
               <span class="contact__sub">Для документов и вакансий</span>
             </div>
             <div class="contact__detail">
@@ -711,7 +701,7 @@
 
           <div class="contact__jobs" data-reveal>
             <span class="contact__jobs-label">Механикам</span>
-            <p>Ищем диагноста и моториста. Если умеете думать руками — напишите на <a href="mailto:hello@garage12.ru">hello@garage12.ru</a>.</p>
+            <p>Ищем диагноста и моториста. Если умеете думать руками — напишите на <span>hello@garage12.ru</span>.</p>
           </div>
         </div>
 
@@ -719,25 +709,25 @@
           <div class="form-head">
             <p class="form-head__eyebrow">Заявка на сервис</p>
             <h3>Забронировать время</h3>
-            <p>Заполните форму — мастер перезвонит и уточнит детали.</p>
+            <p>Демонстрация записи. Используйте вымышленные данные: заявка не отправляется.</p>
           </div>
 
-          <form class="booking-form" novalidate data-form>
+          <form class="booking-form" method="post" autocomplete="off" novalidate data-form>
             <div class="form-body" data-form-body>
               <div class="form-grid">
                 <div class="field">
                   <label for="name">Имя</label>
-                  <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="name-error" required>
+                  <input id="name" name="name" type="text" maxlength="80" autocomplete="off" placeholder="Как к вам обращаться" aria-describedby="name-error" required>
                   <p class="field__error" id="name-error" data-error-for="name"></p>
                 </div>
                 <div class="field">
                   <label for="phone">Телефон</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" aria-describedby="phone-error" required>
+                  <input id="phone" name="phone" type="tel" maxlength="24" autocomplete="off" inputmode="tel" placeholder="+7 (___) ___-__-__" aria-describedby="phone-error" required>
                   <p class="field__error" id="phone-error" data-error-for="phone"></p>
                 </div>
                 <div class="field">
                   <label for="car">Автомобиль <span>необязательно</span></label>
-                  <input id="car" name="car" type="text" placeholder="Марка, модель, год" autocomplete="off">
+                  <input id="car" name="car" type="text" maxlength="100" placeholder="Марка, модель, год" autocomplete="off">
                 </div>
                 <div class="field">
                   <label for="service">Что нужно</label>
@@ -759,11 +749,12 @@
                 </div>
                 <div class="field field--full">
                   <label for="date">Удобная дата <span>необязательно</span></label>
-                  <input id="date" name="date" type="date">
+                  <input id="date" name="date" type="date" aria-describedby="date-error">
+                  <p class="field__error" id="date-error" data-error-for="date"></p>
                 </div>
                 <div class="field field--full">
                   <label for="comment">Комментарий <span>необязательно</span></label>
-                  <textarea id="comment" name="comment" rows="3" placeholder="Что беспокоит? Когда удобно приехать?"></textarea>
+                  <textarea id="comment" name="comment" maxlength="1000" rows="3" placeholder="Что беспокоит? Когда удобно приехать?"></textarea>
                 </div>
               </div>
 
@@ -778,11 +769,11 @@
               <div class="form-footer">
                 <label class="consent">
                   <input type="checkbox" id="consent" name="consent" aria-describedby="consent-error" required>
-                  <span>Согласен на обработку персональных данных</span>
+                  <span>Подтверждаю, что использую вымышленные данные</span>
                 </label>
                 <p class="field__error" id="consent-error" data-error-for="consent"></p>
-                <button class="btn btn--primary btn--wide btn--form" type="submit">
-                  Отправить заявку
+                <button class="btn btn--primary btn--wide btn--form" type="submit" disabled>
+                  Проверить демо-заявку
                   <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg></span>
                 </button>
                 <p class="form-note">Демо-режим: форма проверяет данные, но не отправляет их на сервер.</p>
@@ -817,8 +808,8 @@
           <a href="#contacts">Контакты</a>
         </nav>
         <div class="site-footer__contact">
-          <a href="tel:+74951201212">+7 (495) 120-12-12</a>
-          <a href="mailto:hello@garage12.ru">hello@garage12.ru</a>
+          <span>+7 (495) 120-12-12</span>
+          <span>hello@garage12.ru</span>
           <span>Москва · ЮАО</span>
         </div>
       </div>

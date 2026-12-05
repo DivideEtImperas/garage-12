@@ -676,8 +676,9 @@
       if (!serviceInput?.value) {
         errors.push(["service", "Выберите услугу"]);
       }
+      if (dateInput?.value && dateInput.value < dateInput.min) errors.push(["date", "Выберите сегодняшнюю или будущую дату"]);
       if (!consentInput?.checked) {
-        errors.push(["consent", "Нужно согласие на обработку данных"]);
+        errors.push(["consent", "Подтвердите использование вымышленных данных"]);
       }
 
       return errors;
@@ -688,6 +689,7 @@
       ["phone", phoneInput],
       ["service", serviceInput],
       ["consent", consentInput],
+      ["date", dateInput],
     ].forEach(([name, input]) => {
       if (!input) return;
       const eventName =
@@ -701,7 +703,7 @@
       event.preventDefault();
       const errors = validate();
 
-      ["name", "phone", "service", "consent"].forEach(clearError);
+      ["name", "phone", "service", "consent", "date"].forEach(clearError);
 
       if (errors.length) {
         errors.forEach(([name, message]) => setError(name, message));
@@ -730,7 +732,7 @@
 
     const resetForm = () => {
       form.reset();
-      ["name", "phone", "service", "consent"].forEach(clearError);
+      ["name", "phone", "service", "consent", "date"].forEach(clearError);
       if (success) success.hidden = true;
       if (formBody) formBody.hidden = false;
       const bookingSummary = $("[data-booking-summary]");
@@ -742,6 +744,7 @@
     };
 
     resetButton?.addEventListener("click", resetForm);
+    form.querySelector('button[type="submit"]').disabled = false;
   }
 
   /* ---------- Диалог политики ---------- */
@@ -920,13 +923,14 @@
   const photo = document.querySelector('[data-photo-url]');
   if (!photo) return;
   const message = document.querySelector('.hero-lab__photo-fallback');
-  const fail = () => { photo.hidden = true; message.hidden = false; };
-  photo.addEventListener('error', fail);
-  photo.addEventListener('load', () => { photo.hidden = false; message.hidden = true; });
+  const credit = document.querySelector('.hero-lab__credit');
+  const license = document.querySelector('.hero-lab__license');
+  const showPhoto = url => { photo.src = url; photo.alt = 'Porsche 911 Targa 4, фотография автомобиля'; message.hidden = true; credit.hidden = false; license.hidden = false; };
+  message.hidden = false; credit.hidden = true; license.hidden = true;
   const local = new Image();
-  local.onload = () => { photo.src = 'assets/hero-car.jpg'; };
+  local.onload = () => showPhoto('assets/hero-car.jpg');
+  local.onerror = () => { const remote = new Image(); remote.referrerPolicy = 'no-referrer'; remote.onload = () => showPhoto(photo.dataset.photoUrl); remote.src = photo.dataset.photoUrl; };
   local.src = 'assets/hero-car.jpg';
-  if (photo.complete && !photo.naturalWidth) fail();
 })();
 
 /* v1.3.6 — shared service stand */

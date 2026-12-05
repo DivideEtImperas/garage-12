@@ -28,5 +28,7 @@
   },
   "broken_images": [],
   "errors": [],
-  "external_requests": []
+  "external_requests": [
+    "https://upload.wikimedia.org/wikipedia/commons/d/da/Porsche_911_Targa_4_%28992%29_%28front_three-quarter_view%29_in_Osaka.jpg"
+  ]
 }
