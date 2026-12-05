@@ -316,6 +316,7 @@
             </div>
             <h3>Тормозная система</h3>
             <p>Колодки, диски, суппорты, жидкость. Проверим не только то, что скрипит, но и то, что тормозит.</p>
+            <a class="service__brake-link" href="#brake-demo">Испытать тормозной узел ↘</a>
             <div class="service__meta"><span>от 3 400 ₽</span><span>≈ 2 часа</span></div>
             <button class="service__action" type="button" data-preset="brakes" aria-label="Добавить в смету: тормозная система">Добавить в смету <span aria-hidden="true">↗</span></button>
           </article>
@@ -377,71 +378,42 @@
           <figure class="assembly">
             <div class="assembly__head">
               <span>УЗЕЛ 03 / ТОРМОЗНАЯ СИСТЕМА</span>
-              <span>РАЗБОРКА 3D</span>
+              <span>ИНТЕРАКТИВНАЯ МОДЕЛЬ</span>
             </div>
-            <svg viewBox="0 0 600 600" role="img" aria-labelledby="assembly-title assembly-desc">
-              <title id="assembly-title">Тормозной узел в разборе</title>
-              <desc id="assembly-desc">Схема тормозного диска, суппорта и колесного диска с размерными метками.</desc>
-              <defs>
-                <radialGradient id="rotor-metal" cx=".4" cy=".35" r=".8">
-                  <stop offset="0" stop-color="#F1EDE4" stop-opacity=".16"/>
-                  <stop offset=".56" stop-color="#F1EDE4" stop-opacity=".03"/>
-                  <stop offset="1" stop-color="#F1EDE4" stop-opacity=".11"/>
-                </radialGradient>
-                <pattern id="assembly-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-                  <path d="M30 0H0V30" fill="none" stroke="#F1EDE4" stroke-opacity=".055"/>
-                </pattern>
-              </defs>
-              <rect width="600" height="600" fill="url(#assembly-grid)"/>
-              <circle cx="300" cy="300" r="248" fill="none" stroke="#F1EDE4" stroke-opacity=".12" stroke-dasharray="2 9"/>
-              <circle cx="300" cy="300" r="218" fill="none" stroke="#FF5A1F" stroke-opacity=".22" stroke-dasharray="1 15"/>
-
-              <g class="assembly__rotor">
-                <circle cx="300" cy="300" r="182" fill="#121416" stroke="#F1EDE4" stroke-opacity=".3" stroke-width="2"/>
-                <circle cx="300" cy="300" r="174" fill="url(#rotor-metal)" stroke="#F1EDE4" stroke-opacity=".22"/>
-                <circle cx="300" cy="300" r="145" fill="none" stroke="#F1EDE4" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 7"/>
-                <g fill="#F1EDE4" fill-opacity=".25">
-                  <circle cx="300" cy="168" r="5"/><circle cx="358" cy="177" r="5"/><circle cx="405" cy="210" r="5"/><circle cx="435" cy="260" r="5"/><circle cx="438" cy="318" r="5"/><circle cx="411" cy="370" r="5"/><circle cx="363" cy="410" r="5"/><circle cx="300" cy="430" r="5"/><circle cx="237" cy="410" r="5"/><circle cx="189" cy="370" r="5"/><circle cx="162" cy="318" r="5"/><circle cx="165" cy="260" r="5"/><circle cx="195" cy="210" r="5"/><circle cx="242" cy="177" r="5"/>
-                </g>
-                <g fill="none" stroke="#F1EDE4" stroke-opacity=".16" stroke-dasharray="2 6">
-                  <circle cx="300" cy="300" r="110"/><circle cx="300" cy="300" r="70"/>
-                </g>
-                <circle cx="300" cy="300" r="48" fill="#0E0F11" stroke="#F1EDE4" stroke-opacity=".4" stroke-width="1.5"/>
-                <circle cx="300" cy="300" r="14" fill="#FF5A1F"/>
-                <g fill="#F1EDE4" fill-opacity=".35">
-                  <circle cx="300" cy="268" r="3"/><circle cx="328" cy="290" r="3"/><circle cx="318" cy="323" r="3"/><circle cx="282" cy="323" r="3"/><circle cx="272" cy="290" r="3"/>
-                </g>
-              </g>
-
-              <g class="assembly__caliper">
-                <path d="M399 169c29 12 49 31 62 56l-39 21c-9-18-22-31-39-39Z" fill="#FF5A1F"/>
-                <path d="M413 195c14 8 25 20 31 35" fill="none" stroke="#101113" stroke-width="4" stroke-linecap="round"/>
-              </g>
-
-              <g class="assembly__labels" fill="#F1EDE4" fill-opacity=".62" font-family="'Bahnschrift', 'Arial Narrow', sans-serif" font-size="10" letter-spacing="1.6">
-                <path d="M70 172h58l28 34M470 152h58v54" fill="none" stroke="#F1EDE4" stroke-opacity=".24"/>
-                <path d="M70 478h58l34-42M482 472h42v-42" fill="none" stroke="#F1EDE4" stroke-opacity=".24"/>
-                <text x="40" y="162">ДИСК 340 ММ</text>
-                <text x="512" y="142">СУППОРТ</text>
-                <text x="40" y="498">КОЛОДКИ</text>
-                <text x="512" y="488" text-anchor="end">ДАТЧИК ABS</text>
-              </g>
-              <g class="assembly__dim" fill="none" stroke="#FF5A1F" stroke-opacity=".55">
-                <path d="M300 62v34M300 504v34M300 538h0"/>
-                <path d="M284 62h32M284 538h32"/>
-              </g>
-              <text x="312" y="78" fill="#FF5A1F" fill-opacity=".8" font-family="'Bahnschrift', 'Arial Narrow', sans-serif" font-size="9" letter-spacing="1.5">R 340</text>
-
-              <g class="assembly__dot" filter="url(#orange-glow)">
-                <circle cx="399" cy="198" r="4" fill="#D8FF45"/>
-              </g>
-            </svg>
+            <div class="brake-demo" id="brake-demo" data-brake-demo>
+              <div class="brake-demo__stage">
+                <span class="brake-demo__tag" aria-hidden="true">G12 / BRAKE LAB</span>
+                <button class="brake-demo__disc" type="button" data-brake-action="drive" aria-label="Раскрутить тормозной диск" aria-pressed="false">
+                  <span class="brake-demo__spin" aria-hidden="true">
+                    <svg viewBox="45 313 1445 1445" focusable="false"><image href="assets/brake-rotor.webp" width="1536" height="2048"/></svg>
+                    <span class="brake-demo__heat"></span>
+                  </span>
+                </button>
+                <button class="brake-demo__caliper" type="button" data-brake-action="brake" aria-label="Затормозить диск" aria-pressed="false">
+                  <svg viewBox="350 15 150 450" aria-hidden="true" focusable="false">
+                    <defs><clipPath id="brake-caliper-clip"><path d="M408 22L432 46 458 64 476 88 465 124 471 137 466 153 465 174 493 202 480 218 467 242 465 282 470 307 468 330 455 344 454 372 438 404 412 429 389 454 380 460 371 452 380 437 377 417 369 386 374 356 370 329 372 303 363 280 369 258 370 230 365 211 368 188 375 163 370 142 374 119 369 94 371 68 385 42Z"/></clipPath><filter id="brake-white-cut" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.333 -.333 -.333 0 1"/><feComponentTransfer><feFuncA type="linear" slope="6" intercept="-.25"/></feComponentTransfer><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+                    <image filter="url(#brake-white-cut)" href="assets/brake-caliper-source.webp" width="501" height="480" clip-path="url(#brake-caliper-clip)"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="brake-demo__telemetry" aria-hidden="true">
+                <span>СКОРОСТЬ <strong data-brake-rpm>0 об/мин</strong></span>
+                <span>НАГРЕВ <strong data-brake-heat>0%</strong></span>
+                <span data-brake-status>ОЖИДАНИЕ</span>
+              </div>
+              <div class="brake-demo__controls">
+                <button type="button" data-brake-action="drive" aria-pressed="false">Разгон</button>
+                <button type="button" data-brake-action="brake" aria-pressed="false">Торможение</button>
+                <button type="button" data-brake-action="stop">Сброс</button>
+              </div>
+              <p class="brake-demo__hint">Наведите на диск для разгона, на суппорт — для торможения. На телефоне нажмите на деталь. Нагрев условный.</p>
+              <span class="sr-only" role="status" data-brake-live></span>
+            </div>
             <figcaption>
               <span>Проверяем толщину диска и биение</span>
               <span class="assembly__caption-code">G12 / 03</span>
             </figcaption>
           </figure>
-          <div class="assembly__stamp" aria-hidden="true">ДОПУСК<br><strong>±0,02</strong><br>ММ</div>
         </div>
 
         <div class="approach__copy">

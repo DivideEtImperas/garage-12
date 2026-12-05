@@ -803,6 +803,61 @@
     if (outside) closePrivacy();
   });
 
+  /* ---------- Интерактивный тормозной узел ---------- */
+  const brakeDemo = $("[data-brake-demo]");
+  if (brakeDemo) {
+    const spin = $(".brake-demo__spin", brakeDemo);
+    const rpm = $("[data-brake-rpm]", brakeDemo);
+    const heatLabel = $("[data-brake-heat]", brakeDemo);
+    const status = $("[data-brake-status]", brakeDemo);
+    const live = $("[data-brake-live]", brakeDemo);
+    const actions = $$("[data-brake-action]", brakeDemo);
+    let mode = "idle", speed = 0, heat = 0, angle = 0, frame = 0, last = 0;
+    const labels = { idle: "ОЖИДАНИЕ", drive: "РАЗГОН", brake: "ТОРМОЖЕНИЕ" };
+    const paint = () => {
+      spin.style.transform = reduceMotion.matches ? "none" : `rotate(${angle}deg)`;
+      brakeDemo.style.setProperty("--heat", String(heat));
+      rpm.textContent = `${Math.round(speed)} об/мин`;
+      heatLabel.textContent = `${Math.round(heat * 100)}%`;
+      status.textContent = mode === "brake" && speed === 0 ? "ОСТАНОВЛЕН" : labels[mode];
+    };
+    const tick = (now) => {
+      const dt = last ? Math.min((now - last) / 1000, .05) : 0;
+      last = now;
+      const previousSpeed = speed;
+      if (mode === "drive") speed = Math.min(780, speed + 320 * dt);
+      else if (mode === "brake") speed = Math.max(0, speed - 320 * dt);
+      else speed = Math.max(0, speed - 85 * dt);
+      if (mode === "brake" && previousSpeed > 0) heat = Math.min(1, heat + previousSpeed / 780 * dt * .95);
+      else heat = Math.max(0, heat - dt * .13);
+      angle = (angle + speed * 6 * dt) % 360;
+      paint();
+      if ((mode === "drive" && speed < 780) || speed > 0 || heat > 0) frame = requestAnimationFrame(tick);
+      else { frame = 0; last = 0; }
+    };
+    const setMode = (next) => {
+      mode = next;
+      actions.forEach(button => { if (button.hasAttribute("aria-pressed")) button.setAttribute("aria-pressed", String(button.dataset.brakeAction === mode)); });
+      live.textContent = labels[mode];
+      paint();
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const reset = () => {
+      cancelAnimationFrame(frame); frame = 0; last = 0; speed = heat = angle = 0;
+      setMode("idle");
+    };
+    actions.forEach(button => {
+      const action = button.dataset.brakeAction;
+      button.addEventListener("click", event => action === "stop" ? reset() : setMode(event.pointerType === "mouse" && button.closest(".brake-demo__stage") ? action : mode === action ? "idle" : action));
+      if (button.closest(".brake-demo__stage")) {
+        button.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") setMode(action); });
+        button.addEventListener("pointerleave", event => { if (event.pointerType === "mouse" && mode === action) setMode("idle"); });
+      }
+    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) reset(); });
+    paint();
+  }
+
   /* ---------- Служебное ---------- */
 
   const year = $("[data-year]");
