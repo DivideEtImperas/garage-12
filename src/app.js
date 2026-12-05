@@ -1,0 +1,810 @@
+/* =========================================================
+   ГАРАЖ 12 — интерфейс
+   Без зависимостей: навигация, reveal, калькулятор, форма.
+   ========================================================= */
+
+(() => {
+  "use strict";
+
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionBehavior = () => (reduceMotion.matches ? "auto" : "smooth");
+
+  const moneyFormatter = new Intl.NumberFormat("ru-RU", {
+    maximumFractionDigits: 0,
+  });
+
+  const formatMoney = (value) => `${moneyFormatter.format(value)} ₽`;
+  const formatHours = (value) =>
+    Number(value).toLocaleString("ru-RU", { maximumFractionDigits: 1 });
+  const round100 = (value) => Math.round(value / 100) * 100;
+
+  const plural = (number, forms) => {
+    const abs = Math.abs(number) % 100;
+    const last = abs % 10;
+    if (abs > 10 && abs < 20) return forms[2];
+    if (last > 1 && last < 5) return forms[1];
+    if (last === 1) return forms[0];
+    return forms[2];
+  };
+
+  /* ---------- Шапка, прогресс, мобильное меню ---------- */
+
+  const header = $("[data-header]");
+  const menuToggle = $("[data-menu-toggle]");
+  const siteNav = $("#site-nav");
+  const progress = $("[data-progress]");
+  const navLinks = $$("[data-nav-link]");
+  let scrollTicking = false;
+
+  const isMenuOpen = () => header?.classList.contains("is-nav-open");
+
+  const getHeaderFocusables = () =>
+    $$('a[href], button:not([disabled])', header).filter(
+      (element) =>
+        element.offsetWidth > 0 &&
+        element.offsetHeight > 0 &&
+        getComputedStyle(element).visibility !== "hidden"
+    );
+
+  const openMenu = () => {
+    if (!header || !menuToggle) return;
+    header.classList.add("is-nav-open");
+    document.body.classList.add("nav-open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    const firstLink = $("a", siteNav);
+    window.setTimeout(() => firstLink?.focus(), 80);
+  };
+
+  const closeMenu = ({ restoreFocus = true } = {}) => {
+    if (!header || !menuToggle || !isMenuOpen()) return;
+    header.classList.remove("is-nav-open");
+    document.body.classList.remove("nav-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) {
+      menuToggle.focus();
+    }
+  };
+
+  menuToggle?.addEventListener("click", () => {
+    if (isMenuOpen()) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  siteNav?.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    if (!isMenuOpen()) return;
+
+    const hash = link.getAttribute("href");
+    if (!hash || !hash.startsWith("#")) {
+      closeMenu();
+      return;
+    }
+    closeMenu({ restoreFocus: false });
+
+    const target = document.querySelector(hash);
+    const heading = target?.querySelector("h1, h2") || target;
+    if (!heading) return;
+
+    heading.setAttribute("tabindex", "-1");
+    window.setTimeout(
+      () => heading.focus({ preventScroll: true }),
+      reduceMotion.matches ? 30 : 620
+    );
+    heading.addEventListener(
+      "blur",
+      () => heading.removeAttribute("tabindex"),
+      { once: true }
+    );
+  });
+
+  $(".logo")?.addEventListener("click", () => {
+    if (isMenuOpen()) closeMenu({ restoreFocus: false });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!isMenuOpen()) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusables = getHeaderFocusables();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (isMenuOpen() && header && !header.contains(event.target)) {
+      closeMenu({ restoreFocus: false });
+    }
+  });
+
+  const desktopQuery = window.matchMedia("(min-width: 981px)");
+  desktopQuery.addEventListener?.("change", (event) => {
+    if (event.matches) closeMenu({ restoreFocus: false });
+  });
+
+  const updateScrollUI = () => {
+    const scrollTop = window.scrollY || window.pageYOffset;
+    const scrollMax = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    if (progress) {
+      progress.style.transform = `scaleX(${Math.min(
+        1,
+        Math.max(0, scrollTop / scrollMax)
+      )})`;
+    }
+    header?.classList.toggle("is-scrolled", scrollTop > 14);
+    scrollTicking = false;
+  };
+
+  const requestScrollUI = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollUI);
+  };
+
+  window.addEventListener("scroll", requestScrollUI, { passive: true });
+  window.addEventListener("resize", requestScrollUI);
+  requestScrollUI();
+
+  /* ---------- Активный раздел в навигации ---------- */
+
+  if ("IntersectionObserver" in window && navLinks.length) {
+    const navById = new Map();
+    navLinks.forEach((link) => {
+      const id = link.getAttribute("href");
+      if (id) navById.set(id.slice(1), link);
+    });
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeLink = navById.get(entry.target.id);
+          if (!activeLink) return;
+          navLinks.forEach((link) => link.removeAttribute("aria-current"));
+          activeLink.setAttribute("aria-current", "location");
+        });
+      },
+      { rootMargin: "-42% 0px -50% 0px", threshold: 0 }
+    );
+
+    navById.forEach((link, id) => {
+      const section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    });
+  }
+
+  /* ---------- Появление блоков ---------- */
+
+  const revealItems = $$("[data-reveal]");
+
+  revealItems.forEach((element) => {
+    const siblings = Array.from(element.parentElement?.children || []).filter(
+      (child) => child.hasAttribute("data-reveal")
+    );
+    if (siblings.length > 1) {
+      const index = siblings.indexOf(element);
+      element.style.setProperty(
+        "--reveal-delay",
+        `${Math.min(index * 65, 260)}ms`
+      );
+    }
+  });
+
+  if (!("IntersectionObserver" in window) || reduceMotion.matches) {
+    revealItems.forEach((element) => element.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+
+    revealItems.forEach((element) => revealObserver.observe(element));
+  }
+
+  /* ---------- Калькулятор ---------- */
+
+  const calculator = $("[data-calculator]");
+
+  if (calculator) {
+    const vehicleInputs = $$('input[name="vehicle"]', calculator);
+    const workInputs = $$('input[name="work"]', calculator);
+    const summaryVehicle = $("[data-summary-vehicle]", calculator);
+    const summaryList = $("[data-summary-list]", calculator);
+    const workCount = $("[data-work-count]", calculator);
+    const workCountWord = $("[data-work-count-word]", calculator);
+    const subtotalEl = $("[data-subtotal]", calculator);
+    const discountRow = $("[data-discount-row]", calculator);
+    const discountPercent = $("[data-discount-percent]", calculator);
+    const discountEl = $("[data-discount]", calculator);
+    const totalEl = $("[data-total]", calculator);
+    const rangeEl = $("[data-range]", calculator);
+    const hoursEl = $("[data-hours]", calculator);
+    const liveEl = $("[data-live]", calculator);
+    const discountMeter = $("[data-discount-meter]", calculator);
+    const discountHint = $("[data-discount-hint]", calculator);
+    const bookButton = $("[data-book]", calculator);
+    const panel = $(".estimate-panel", calculator);
+
+    const vehicleNames = {
+      passenger: "Легковой автомобиль",
+      suv: "Кроссовер / SUV",
+      commercial: "Коммерческий транспорт",
+      electric: "Электро / гибрид",
+    };
+
+    let currentTotal = 0;
+    let lastMultiplier = 1;
+    let liveTimer = 0;
+    let pulseTimer = 0;
+    let totalFrame = 0;
+
+    const getVehicle = () =>
+      vehicleInputs.find((input) => input.checked) || vehicleInputs[0];
+
+    const getSelectedWorks = () =>
+      workInputs
+        .filter((input) => input.checked)
+        .map((input) => {
+          const label = input.closest(".work");
+          return {
+            input,
+            id: input.value,
+            name: $(".work__title", label)?.textContent.trim() || input.value,
+            basePrice: Number(input.dataset.price) || 0,
+            hours: Number(input.dataset.hours) || 0,
+          };
+        });
+
+    const pulseElement = (element) => {
+      if (!element || reduceMotion.matches) return;
+      element.animate(
+        [
+          { transform: "scale(1)" },
+          { transform: "scale(1.06)", filter: "brightness(1.18)" },
+          { transform: "scale(1)" },
+        ],
+        { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" }
+      );
+    };
+
+    const animateTotal = (from, to) => {
+      if (!totalEl) return;
+      if (reduceMotion.matches || from === to) {
+        totalEl.textContent = formatMoney(to);
+        return;
+      }
+
+      window.cancelAnimationFrame(totalFrame);
+      const duration = 420;
+      const start = performance.now();
+      const tick = (now) => {
+        const progressValue = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progressValue, 3);
+        const value = Math.round((from + (to - from) * eased) / 100) * 100;
+        totalEl.textContent = formatMoney(value);
+        if (progressValue < 1) {
+          totalFrame = requestAnimationFrame(tick);
+        } else {
+          totalEl.textContent = formatMoney(to);
+        }
+      };
+      totalFrame = requestAnimationFrame(tick);
+    };
+
+    const announce = (message) => {
+      if (!liveEl) return;
+      window.clearTimeout(liveTimer);
+      liveTimer = window.setTimeout(() => {
+        liveEl.textContent = message;
+      }, 320);
+    };
+
+    const renderSummaryList = (selected, multiplier) => {
+      if (!summaryList) return;
+      summaryList.replaceChildren();
+
+      if (!selected.length) {
+        const empty = document.createElement("li");
+        empty.className =
+          "estimate-panel__item estimate-panel__item--empty";
+        empty.textContent = "Пока ничего не выбрано";
+        summaryList.append(empty);
+        return;
+      }
+
+      selected.forEach((work, index) => {
+        const item = document.createElement("li");
+        item.className = "estimate-panel__item";
+        item.style.animationDelay = `${index * 30}ms`;
+        const name = document.createElement("span");
+        name.textContent = work.name;
+        const price = document.createElement("span");
+        price.textContent = formatMoney(round100(work.basePrice * multiplier));
+        item.append(name, price);
+        summaryList.append(item);
+      });
+    };
+
+    const updateWorkLabels = (multiplier, animate) => {
+      workInputs.forEach((input) => {
+        const label = input.closest(".work");
+        const priceEl = label?.querySelector("[data-work-price]");
+        if (!priceEl) return;
+        const next = formatMoney(
+          round100((Number(input.dataset.price) || 0) * multiplier)
+        );
+        if (priceEl.textContent !== `от ${next}`) {
+          priceEl.textContent = `от ${next}`;
+          if (animate) pulseElement(priceEl);
+        }
+      });
+    };
+
+    const update = ({ announce: shouldAnnounce = true, animate = true } = {}) => {
+      const vehicle = getVehicle();
+      if (!vehicle) return;
+
+      const multiplier = Number(vehicle.dataset.multiplier) || 1;
+      const selected = getSelectedWorks();
+      const vehicleKey = vehicle.value;
+      const vehicleLabel = vehicle.dataset.label || "Автомобиль";
+      const workCountNumber = selected.length;
+      const discountPct = workCountNumber >= 3 ? 10 : workCountNumber === 2 ? 5 : 0;
+
+      updateWorkLabels(multiplier, animate && multiplier !== lastMultiplier);
+
+      if (summaryVehicle) {
+        summaryVehicle.textContent = vehicleNames[vehicleKey] || vehicleLabel;
+      }
+      if (workCount) workCount.textContent = String(workCountNumber);
+      if (workCountWord) {
+        workCountWord.textContent = plural(workCountNumber, [
+          "работа",
+          "работы",
+          "работ",
+        ]);
+      }
+
+      renderSummaryList(selected, multiplier);
+
+      const subtotal = selected.reduce(
+        (sum, work) => sum + round100(work.basePrice * multiplier),
+        0
+      );
+      const discount =
+        discountPct > 0 ? Math.round((subtotal * discountPct) / 100 / 100) * 100 : 0;
+      const total = Math.max(0, subtotal - discount);
+      const max = total > 0 ? Math.max(total + 100, round100(total * 1.15)) : 0;
+
+      if (subtotalEl) {
+        subtotalEl.textContent = subtotal ? formatMoney(subtotal) : "—";
+      }
+      if (discountRow) {
+        discountRow.hidden = discountPct === 0 || !subtotal;
+      }
+      if (discountPercent) {
+        discountPercent.textContent = `${discountPct}%`;
+      }
+      if (discountEl) {
+        discountEl.textContent = discount ? `− ${formatMoney(discount)}` : "—";
+      }
+      if (rangeEl) {
+        rangeEl.textContent = total
+          ? `Ориентир: ${formatMoney(total)} – ${formatMoney(max)}`
+          : "Выберите работы, чтобы увидеть диапазон";
+      }
+      if (hoursEl) {
+        const hours = selected.reduce((sum, work) => sum + work.hours, 0);
+        hoursEl.textContent = formatHours(hours);
+      }
+
+      if (bookButton) bookButton.disabled = !selected.length;
+
+      if (animate && totalEl && total > 0 && total !== currentTotal) {
+        animateTotal(currentTotal, total);
+      } else if (totalEl) {
+        totalEl.textContent = total ? formatMoney(total) : "—";
+      }
+
+      if (discountMeter) {
+        discountMeter.style.width =
+          workCountNumber >= 3
+            ? "100%"
+            : workCountNumber === 2
+              ? "66%"
+              : workCountNumber === 1
+                ? "33%"
+                : "0%";
+      }
+      if (discountHint) {
+        if (workCountNumber === 0) {
+          discountHint.textContent = "Выберите работы, чтобы увидеть смету";
+        } else if (workCountNumber === 1) {
+          discountHint.textContent =
+            "Добавьте ещё одну работу — скидка 5%";
+        } else if (workCountNumber === 2) {
+          discountHint.textContent =
+            "Ещё одна работа — скидка вырастет до 10%";
+        } else {
+          discountHint.textContent =
+            "Максимальная пакетная скидка 10% применена";
+        }
+      }
+
+      if (panel && animate && total !== currentTotal) {
+        window.clearTimeout(pulseTimer);
+        panel.classList.add("is-updated");
+        pulseTimer = window.setTimeout(
+          () => panel.classList.remove("is-updated"),
+          520
+        );
+      }
+
+      currentTotal = total;
+      lastMultiplier = multiplier;
+
+      if (shouldAnnounce) {
+        const priceMessage = total
+          ? `Итого ${formatMoney(total)}, ориентир до ${formatMoney(max)}.`
+          : "Работы не выбраны.";
+        const discountMessage = discountPct
+          ? ` Скидка ${discountPct} процентов.`
+          : "";
+        announce(
+          `Смета обновлена: ${vehicleNames[vehicleKey] || vehicleLabel}. ` +
+            `${workCountNumber} ${plural(workCountNumber, [
+              "работа",
+              "работы",
+              "работ",
+            ])}.${discountMessage} ${priceMessage}`
+        );
+      }
+    };
+
+    vehicleInputs.forEach((input) =>
+      input.addEventListener("change", () => update({ announce: true, animate: true }))
+    );
+    workInputs.forEach((input) =>
+      input.addEventListener("change", () => update({ announce: true, animate: true }))
+    );
+
+    update({ announce: false, animate: false });
+
+    /* ---------- Сервисные карточки → калькулятор ---------- */
+
+    const toast = $("[data-toast]");
+    const toastText = $("[data-toast-text]");
+    let toastTimer = 0;
+
+    const showToast = (message) => {
+      if (!toast || !toastText) return;
+      window.clearTimeout(toastTimer);
+      toastText.textContent = message;
+      toast.hidden = false;
+      toast.classList.remove("is-visible");
+      requestAnimationFrame(() => toast.classList.add("is-visible"));
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+        toast.hidden = true;
+      }, 3200);
+    };
+
+    $$("[data-preset]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        const work = workInputs.find(
+          (input) => input.value === button.dataset.preset
+        );
+        if (!work) return;
+
+        const label = work.closest(".work");
+        const title = $(".work__title", label)?.textContent.trim() || "Работа";
+
+        if (work.checked) {
+          showToast(`${title} уже в смете`);
+        } else {
+          work.checked = true;
+          update({ announce: true, animate: true });
+          showToast(`${title} добавлена в смету`);
+        }
+
+        $("#calculator")?.scrollIntoView({
+          behavior: motionBehavior(),
+          block: "start",
+        });
+
+        if (event.detail === 0) {
+          window.setTimeout(() => work.focus({ preventScroll: true }), 420);
+        }
+      });
+    });
+
+    /* ---------- Перенос сметы в форму ---------- */
+
+    const bookingSummary = $("[data-booking-summary]");
+    const bookingSummaryText = $("[data-booking-summary-text]");
+    const serviceSelect = $("#service");
+    const contactsSection = $("#contacts");
+
+    const scrollToBooking = () => {
+      contactsSection?.scrollIntoView({
+        behavior: motionBehavior(),
+        block: "start",
+      });
+    };
+
+    bookButton?.addEventListener("click", () => {
+      if (bookButton.disabled) return;
+
+      const vehicle = getVehicle();
+      const selected = getSelectedWorks();
+      const multiplier = Number(vehicle.dataset.multiplier) || 1;
+      const subtotal = selected.reduce(
+        (sum, work) => sum + round100(work.basePrice * multiplier),
+        0
+      );
+      const discountPct = selected.length >= 3 ? 10 : selected.length === 2 ? 5 : 0;
+      const discount =
+        discountPct > 0 ? Math.round((subtotal * discountPct) / 100 / 100) * 100 : 0;
+      const total = Math.max(0, subtotal - discount);
+      const summary = `${vehicleNames[vehicle.value] || vehicle.dataset.label}: ${selected
+        .map((work) => work.name)
+        .join(", ")}. Итого ${formatMoney(total)} без запчастей.`;
+
+      if (bookingSummary) bookingSummary.hidden = false;
+      if (bookingSummaryText) bookingSummaryText.textContent = summary;
+      if (serviceSelect) serviceSelect.value = "estimate";
+
+      scrollToBooking();
+      window.setTimeout(
+        () => $("#name")?.focus({ preventScroll: true }),
+        reduceMotion.matches ? 30 : 480
+      );
+      announce("Смета перенесена в форму записи");
+    });
+
+    $("[data-clear-summary]")?.addEventListener("click", () => {
+      if (bookingSummary) bookingSummary.hidden = true;
+      if (bookingSummaryText) bookingSummaryText.textContent = "";
+      if (serviceSelect) serviceSelect.value = "";
+    });
+  }
+
+  /* ---------- Форма записи ---------- */
+
+  const form = $("[data-form]");
+
+  if (form) {
+    const formBody = $("[data-form-body]", form);
+    const success = $("[data-form-success]", form);
+    const successName = $("[data-success-name]", form);
+    const formLive = $("[data-form-live]", form);
+    const resetButton = $("[data-reset-form]", form);
+    const nameInput = $("#name", form);
+    const phoneInput = $("#phone", form);
+    const serviceInput = $("#service", form);
+    const consentInput = $("#consent", form);
+    const dateInput = $("#date", form);
+
+    if (dateInput) {
+      const now = new Date();
+      const localToday = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+      )
+        .toISOString()
+        .slice(0, 10);
+      dateInput.min = localToday;
+    }
+
+    const errorFor = (name) =>
+      form.querySelector(`[data-error-for="${name}"]`);
+
+    const clearError = (name) => {
+      const error = errorFor(name);
+      const input = form.elements.namedItem(name);
+      if (error) error.textContent = "";
+      if (input instanceof HTMLElement) {
+        input.removeAttribute("aria-invalid");
+        const row =
+          input.closest(".field") ||
+          input.closest(".form-footer") ||
+          input.closest(".consent");
+        row?.classList.remove("has-error");
+      }
+      if (name === "consent") {
+        consentInput?.closest(".consent")?.classList.remove("has-error");
+      }
+    };
+
+    const setError = (name, message) => {
+      const error = errorFor(name);
+      const input = form.elements.namedItem(name);
+      if (error) error.textContent = message;
+      if (input instanceof HTMLElement) {
+        input.setAttribute("aria-invalid", "true");
+        const row =
+          input.closest(".field") ||
+          input.closest(".form-footer") ||
+          input.closest(".consent");
+        row?.classList.add("has-error");
+      }
+      if (name === "consent") {
+        consentInput?.closest(".consent")?.classList.add("has-error");
+      }
+    };
+
+    const validate = () => {
+      const errors = [];
+      const name = nameInput?.value.trim() || "";
+      const phoneDigits = phoneInput?.value.replace(/\D/g, "") || "";
+
+      if (name.length < 2) {
+        errors.push(["name", "Укажите имя — хотя бы 2 символа"]);
+      }
+      if (
+        phoneDigits.length < 10 ||
+        phoneDigits.length > 11 ||
+        (phoneDigits.length === 11 && !/^[78]/.test(phoneDigits))
+      ) {
+        errors.push(["phone", "Введите телефон: 10–11 цифр"]);
+      }
+      if (!serviceInput?.value) {
+        errors.push(["service", "Выберите услугу"]);
+      }
+      if (!consentInput?.checked) {
+        errors.push(["consent", "Нужно согласие на обработку данных"]);
+      }
+
+      return errors;
+    };
+
+    [
+      ["name", nameInput],
+      ["phone", phoneInput],
+      ["service", serviceInput],
+      ["consent", consentInput],
+    ].forEach(([name, input]) => {
+      if (!input) return;
+      const eventName =
+        input.type === "checkbox" || input.tagName === "SELECT"
+          ? "change"
+          : "input";
+      input.addEventListener(eventName, () => clearError(name));
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const errors = validate();
+
+      ["name", "phone", "service", "consent"].forEach(clearError);
+
+      if (errors.length) {
+        errors.forEach(([name, message]) => setError(name, message));
+        const firstInput = form.elements.namedItem(errors[0][0]);
+        if (firstInput instanceof HTMLElement) firstInput.focus();
+        if (formLive) {
+          formLive.textContent = `Проверьте форму: ${errors
+            .map(([, message]) => message)
+            .join(". ")}`;
+        }
+        return;
+      }
+
+      const name = nameInput?.value.trim() || "друг";
+      if (successName) successName.textContent = name;
+      if (formBody) formBody.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.focus();
+      }
+      if (formLive) {
+        formLive.textContent =
+          "Данные заполнены корректно. Демонстрационная форма не отправляет заявку на сервер.";
+      }
+    });
+
+    const resetForm = () => {
+      form.reset();
+      ["name", "phone", "service", "consent"].forEach(clearError);
+      if (success) success.hidden = true;
+      if (formBody) formBody.hidden = false;
+      const bookingSummary = $("[data-booking-summary]");
+      const bookingSummaryText = $("[data-booking-summary-text]");
+      if (bookingSummary) bookingSummary.hidden = true;
+      if (bookingSummaryText) bookingSummaryText.textContent = "";
+      if (formLive) formLive.textContent = "";
+      nameInput?.focus();
+    };
+
+    resetButton?.addEventListener("click", resetForm);
+  }
+
+  /* ---------- Диалог политики ---------- */
+
+  const privacyDialog = $("#privacy-dialog");
+  const privacyOpeners = $$("[data-open-privacy]");
+  const privacyClosers = $$("[data-close-privacy]");
+  let privacyLastFocus = null;
+
+  const openPrivacy = (event) => {
+    if (!privacyDialog || privacyDialog.open) return;
+    privacyLastFocus =
+      event?.currentTarget instanceof HTMLElement
+        ? event.currentTarget
+        : document.activeElement;
+    if (typeof privacyDialog.showModal === "function") {
+      privacyDialog.showModal();
+    } else {
+      privacyDialog.setAttribute("open", "");
+    }
+    const closeButton = $("[data-close-privacy]", privacyDialog);
+    window.setTimeout(() => closeButton?.focus(), 50);
+  };
+
+  const closePrivacy = () => {
+    if (!privacyDialog) return;
+    if (typeof privacyDialog.close === "function") {
+      privacyDialog.close();
+    } else {
+      privacyDialog.removeAttribute("open");
+      privacyLastFocus?.focus();
+    }
+  };
+
+  privacyOpeners.forEach((button) =>
+    button.addEventListener("click", openPrivacy)
+  );
+  privacyClosers.forEach((button) =>
+    button.addEventListener("click", closePrivacy)
+  );
+
+  privacyDialog?.addEventListener("close", () => {
+    if (privacyLastFocus instanceof HTMLElement) privacyLastFocus.focus();
+    privacyLastFocus = null;
+  });
+
+  privacyDialog?.addEventListener("click", (event) => {
+    if (event.target !== privacyDialog) return;
+    const rect = privacyDialog.getBoundingClientRect();
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    if (outside) closePrivacy();
+  });
+
+  /* ---------- Служебное ---------- */
+
+  const year = $("[data-year]");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
