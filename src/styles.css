@@ -4356,3 +4356,22 @@ body { min-width:0; }
 #services .check-lab.is-running .check-lab__on {opacity:1;}
 #services .check-lab.is-running .unit-lab__head [data-lab-status] {color:#ffbd27;}
 @media (prefers-reduced-motion:reduce) {#services .check-lab__on {transition:none;}}
+
+/* v1.3.6 — one shared stand, eight selectable modules */
+.service__lab-link {text-decoration:none;cursor:pointer;min-width:44px;min-height:44px;transition:background .2s,color .2s,border-color .2s;}
+.service__lab-link:hover,.service__lab-link:focus-visible {background:var(--ink);color:var(--signal)!important;border-color:var(--signal)!important;}
+.vehicle-stand {scroll-margin-top:100px;min-width:0;}
+.vehicle-stand:focus-visible {outline:2px solid var(--signal);outline-offset:4px;}
+.stand-panel[hidden] {display:none!important;}
+.vehicle-stand .unit-lab {margin:0;width:100%;padding:clamp(12px,2vw,24px);border-radius:0;display:grid;gap:12px;}
+.vehicle-stand .unit-lab__head,.vehicle-stand .unit-lab__caption {font-size:clamp(11px,1.3vw,15px);}
+.vehicle-stand .unit-lab > svg,.vehicle-stand .scope,.vehicle-stand .check-lab__photo {width:100%;height:auto;aspect-ratio:1.6;display:block;margin:0;}
+.vehicle-stand .scope svg {height:85%;}
+.vehicle-stand .check-lab__photo {position:relative;overflow:hidden;background:#141719;}
+.vehicle-stand .check-lab__photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.vehicle-stand .check-lab__on {opacity:0;transition:opacity .15s ease;}
+.vehicle-stand .check-lab.is-running .check-lab__on {opacity:1;}
+.vehicle-stand .scope-control [data-scope-value] {color:var(--signal);}
+.vehicle-stand .scope.is-running .scope__line {stroke-dasharray:480;}
+.stand-hint {padding:10px 16px 14px;color:#bdb9b0;font-size:12px;line-height:1.5;}
+@media(prefers-reduced-motion:reduce){.vehicle-stand .check-lab__on{transition:none;}}

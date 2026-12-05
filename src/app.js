@@ -854,6 +854,7 @@
         button.addEventListener("pointerleave", event => { if (event.pointerType === "mouse" && mode === action) setMode("idle"); });
       }
     });
+    brakeDemo.addEventListener("stand:stop", reset);
     document.addEventListener("visibilitychange", () => { if (document.hidden) reset(); });
     paint();
   }
@@ -896,19 +897,19 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
     if('IntersectionObserver' in window) new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe(hero);
   }
-  const demos = [...document.querySelectorAll('[data-unit-lab]')];
-  const scopeControl = document.querySelector('[data-scope-control]');
-  const scope = document.querySelector('.scope');
+  const demos = [...document.querySelectorAll('[data-unit-lab], [data-scope-control]')];
   const state = new Map();
   const render = (el,on) => {
     el.setAttribute('aria-pressed',String(on));
-    if(el===scopeControl && scope){scope.classList.toggle('is-running',on);el.classList.toggle('is-running',on);el.querySelector('[data-scope-value]').textContent=on?'АКТИВНО':'СТОП';el.querySelector('.unit-lab__caption span').textContent=on?'■':'▶';}
+    const scope = el.querySelector('.scope');
+    if(scope){scope.classList.toggle('is-running',on);el.classList.toggle('is-running',on);el.querySelector('[data-scope-value]').textContent=on?'АКТИВНО':'СТОП';el.querySelector('.unit-lab__caption span').textContent=on?'■':'▶';}
     else {el.classList.toggle('is-running',on);el.querySelector('[data-lab-status]').textContent=on?'АКТИВНО':'СТОП';el.querySelector('.unit-lab__caption span').textContent=on?'■':'▶';}
   };
-  const controls = [...demos,...(scopeControl?[scopeControl]:[])];
+  const controls = demos;
   const stop = el => {const st=state.get(el);st.hover=false;st.latched=false;render(el,false);};
   controls.forEach(el=>{
     const st={hover:false,latched:false};state.set(el,st);
+    el.addEventListener('stand:stop',()=>stop(el));
     el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){st.hover=true;render(el,true);}});
     el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){st.hover=false;render(el,st.latched);}});
     el.addEventListener('click',()=>{if(st.hover&&!st.latched){st.hover=false;render(el,false);}else {st.latched=!st.latched;render(el,st.latched||st.hover);}});
@@ -930,4 +931,34 @@
  };
  photo.addEventListener('error', fallback);
  if (photo.complete && !photo.naturalWidth) fallback();
+})();
+
+/* v1.3.6 — shared service stand */
+(() => {
+  const stand = document.querySelector('#vehicle-stand');
+  if (!stand) return;
+  const panels = [...stand.querySelectorAll('[data-stand-panel]')];
+  const links = [...document.querySelectorAll('[data-open-stand]')];
+  const select = key => {
+    const next = panels.find(p => p.dataset.standPanel === key);
+    if (!next) return;
+    panels.forEach(panel => {
+      if (panel !== next && !panel.hidden) {
+        panel.querySelectorAll('[data-unit-lab], [data-scope-control], [data-brake-demo]').forEach(el => el.dispatchEvent(new Event('stand:stop')));
+      }
+      panel.hidden = panel !== next;
+    });
+    stand.querySelector('[data-stand-title-live]').textContent = next.dataset.standTitle;
+    stand.querySelector('[data-stand-caption-live]').textContent = next.dataset.standCaption;
+    stand.querySelector('[data-stand-code-live]').textContent = next.dataset.standCode;
+    links.forEach(link => { if (link.dataset.openStand === key) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current'); });
+  };
+  links.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    select(link.dataset.openStand);
+    stand.closest('[data-reveal]')?.classList.add('is-visible');
+    stand.focus({preventScroll:true});
+    stand.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }));
+  select('brakes');
 })();
