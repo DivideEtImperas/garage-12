@@ -166,7 +166,7 @@ const twoWorks = await evaluate(`(async () => {
 })()`, true);
 results.push(
   check("2 работы: подитог 4 900 ₽", has(twoWorks.subtotal, "4 900"), JSON.stringify(twoWorks)),
-  check("2 работы: скидка 5%", twoWorks.percent === "5%" && has(twoWorks.discount, "200"), JSON.stringify(twoWorks)),
+  check("2 работы: скидка 5%", twoWorks.percent === "5%" && has(twoWorks.discount, "245"), JSON.stringify(twoWorks)),
   check("2 работы: итог 4 700 ₽", has(twoWorks.total, "4 700"), JSON.stringify(twoWorks)),
   check("2 работы: 3 часа", twoWorks.hours === "3", JSON.stringify(twoWorks)),
   check("Склонение: 2 работы", twoWorks.word === "работы", twoWorks.word)
@@ -194,8 +194,8 @@ const fourWorks = await evaluate(`(async () => {
 })()`, true);
 results.push(
   check("4 работы SUV: итог 14 200 ₽", has(fourWorks.total, "14 200"), JSON.stringify(fourWorks)),
-  check("4 работы SUV: подитог 15 800 ₽", has(fourWorks.subtotal, "15 800"), JSON.stringify(fourWorks)),
-  check("4 работы SUV: скидка 10%", fourWorks.percent === "10%" && has(fourWorks.discount, "1 600"), JSON.stringify(fourWorks)),
+  check("4 работы SUV: подитог 15 795 ₽", has(fourWorks.subtotal, "15 795"), JSON.stringify(fourWorks)),
+  check("4 работы SUV: скидка 10%", fourWorks.percent === "10%" && has(fourWorks.discount, "1 579,5"), JSON.stringify(fourWorks)),
   check("4 работы SUV: 7 часов", fourWorks.hours === "7", JSON.stringify(fourWorks)),
   check("4 работы SUV: 4 строки сметы", fourWorks.rows === 4, String(fourWorks.rows)),
   check("Диапазон обновлён", has(fourWorks.range, "14 200") && has(fourWorks.range, "16 300"), fourWorks.range)

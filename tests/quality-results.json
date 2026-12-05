@@ -1,0 +1,32 @@
+{
+  "combinations": {
+    "tested": 1024,
+    "failures": []
+  },
+  "viewports": {
+    "320": true,
+    "360": true,
+    "390": true,
+    "768": true,
+    "820": true,
+    "1024": true,
+    "1440": true,
+    "1920": true
+  },
+  "race_empty": true,
+  "check_hover": true,
+  "check_off": true,
+  "stand": {
+    "diagnostics": true,
+    "maintenance": true,
+    "brakes": true,
+    "suspension": true,
+    "engine": true,
+    "climate": true,
+    "electric": true,
+    "check": true
+  },
+  "broken_images": [],
+  "errors": [],
+  "external_requests": []
+}

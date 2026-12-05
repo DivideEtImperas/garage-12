@@ -4384,3 +4384,10 @@ body { min-width:0; }
 .vehicle input:checked + .vehicle__body .vehicle__icon { color:var(--accent-deep); }
 @media (max-width:380px) { .vehicle__body { grid-template-columns:60px minmax(0,1fr); column-gap:8px; } .vehicle__icon,.vehicle__icon svg { width:60px; } }
 @media (prefers-reduced-motion:reduce) { .vehicle__icon svg {transition:none;} .vehicle:hover .vehicle__icon svg {transform:none;} }
+
+/* Quality update: deterministic desktop hover, touch retains JS state. */
+.hero-lab__car {object-fit:contain;filter:none;}
+@media (hover:hover) and (pointer:fine) {
+  #services .check-lab:hover .check-lab__on,
+  .vehicle-stand .check-lab:hover .check-lab__on {opacity:1;}
+}

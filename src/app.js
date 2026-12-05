@@ -12,13 +12,20 @@
   const motionBehavior = () => (reduceMotion.matches ? "auto" : "smooth");
 
   const moneyFormatter = new Intl.NumberFormat("ru-RU", {
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   });
 
   const formatMoney = (value) => `${moneyFormatter.format(value)} ₽`;
   const formatHours = (value) =>
     Number(value).toLocaleString("ru-RU", { maximumFractionDigits: 1 });
   const round100 = (value) => Math.round(value / 100) * 100;
+  // Round the final estimate once; retain exact kopecks internally.
+  const calculateEstimate = (selected, multiplier) => {
+    const subtotal = selected.reduce((sum, work) => sum + work.basePrice, 0) * Math.round(multiplier * 100) / 100;
+    const discountPct = selected.length >= 3 ? 10 : selected.length === 2 ? 5 : 0;
+    const total = round100(subtotal * (100 - discountPct) / 100);
+    return { subtotal, discountPct, discount: subtotal * discountPct / 100, total };
+  };
 
   const plural = (number, forms) => {
     const abs = Math.abs(number) % 100;
@@ -349,7 +356,7 @@
         const name = document.createElement("span");
         name.textContent = work.name;
         const price = document.createElement("span");
-        price.textContent = formatMoney(round100(work.basePrice * multiplier));
+        price.textContent = formatMoney(work.basePrice * multiplier);
         item.append(name, price);
         summaryList.append(item);
       });
@@ -361,7 +368,7 @@
         const priceEl = label?.querySelector("[data-work-price]");
         if (!priceEl) return;
         const next = formatMoney(
-          round100((Number(input.dataset.price) || 0) * multiplier)
+          (Number(input.dataset.price) || 0) * multiplier
         );
         if (priceEl.textContent !== `от ${next}`) {
           priceEl.textContent = `от ${next}`;
@@ -397,13 +404,7 @@
 
       renderSummaryList(selected, multiplier);
 
-      const subtotal = selected.reduce(
-        (sum, work) => sum + round100(work.basePrice * multiplier),
-        0
-      );
-      const discount =
-        discountPct > 0 ? Math.round((subtotal * discountPct) / 100 / 100) * 100 : 0;
-      const total = Math.max(0, subtotal - discount);
+      const { subtotal, discount, total } = calculateEstimate(selected, multiplier);
       const max = total > 0 ? Math.max(total + 100, round100(total * 1.15)) : 0;
 
       if (subtotalEl) {
@@ -430,6 +431,8 @@
 
       if (bookButton) bookButton.disabled = !selected.length;
 
+      window.cancelAnimationFrame(totalFrame);
+      totalFrame = 0;
       if (animate && totalEl && total > 0 && total !== currentTotal) {
         animateTotal(currentTotal, total);
       } else if (totalEl) {
@@ -568,14 +571,7 @@
       const vehicle = getVehicle();
       const selected = getSelectedWorks();
       const multiplier = Number(vehicle.dataset.multiplier) || 1;
-      const subtotal = selected.reduce(
-        (sum, work) => sum + round100(work.basePrice * multiplier),
-        0
-      );
-      const discountPct = selected.length >= 3 ? 10 : selected.length === 2 ? 5 : 0;
-      const discount =
-        discountPct > 0 ? Math.round((subtotal * discountPct) / 100 / 100) * 100 : 0;
-      const total = Math.max(0, subtotal - discount);
+      const { total } = calculateEstimate(selected, multiplier);
       const summary = `${vehicleNames[vehicle.value] || vehicle.dataset.label}: ${selected
         .map((work) => work.name)
         .join(", ")}. Итого ${formatMoney(total)} без запчастей.`;
@@ -915,22 +911,17 @@
     el.addEventListener('click',()=>{if(st.hover&&!st.latched){st.hover=false;render(el,false);}else {st.latched=!st.latched;render(el,st.latched||st.hover);}});
     el.addEventListener('keydown',e=>{if(e.key==='Escape')stop(el);});
   });
-  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)stop(entry.target);}));controls.forEach(el=>observer.observe(el));}
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting && !entry.target.matches(':hover'))stop(entry.target);}));controls.forEach(el=>observer.observe(el));}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)controls.forEach(stop);});
 })();
 
-// Photo: prefer a local copy; otherwise load the attributed original online.
+// Use a local illustration when a local photograph has not been supplied.
 (() => {
- const photo = document.querySelector('[data-photo-url]');
- if (!photo) return;
- const message = document.querySelector('.hero-lab__photo-fallback');
- let attempted = false;
- const fallback = () => {
-   if (!attempted) { attempted = true; photo.src = photo.dataset.photoUrl; }
-   else { photo.hidden = true; message.hidden = false; }
- };
- photo.addEventListener('error', fallback);
- if (photo.complete && !photo.naturalWidth) fallback();
+  const photo = document.querySelector('.hero-lab__car');
+  if (!photo) return;
+  photo.addEventListener('error', () => {
+    if (!photo.src.endsWith('hero-car.svg')) photo.src = 'assets/hero-car.svg';
+  });
 })();
 
 /* v1.3.6 — shared service stand */
