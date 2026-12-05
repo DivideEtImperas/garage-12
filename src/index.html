@@ -102,126 +102,26 @@
         <div class="hero__visual">
           <figure class="diagnostic-card">
             <div class="diagnostic-card__head">
-              <span class="diagnostic-card__id">ПОСТ&nbsp;03 / ХОДОВАЯ</span>
-              <span class="diagnostic-card__live"><i aria-hidden="true"></i> система в норме</span>
+              <span class="diagnostic-card__id">ПОСТ&nbsp;03 / ДИАГНОСТИКА</span>
+              <span class="diagnostic-card__live"><i aria-hidden="true"></i> демо-модель</span>
             </div>
 
-            <svg class="blueprint" viewBox="0 0 760 560" role="img" aria-labelledby="blueprint-title blueprint-desc">
-              <title id="blueprint-title">Автомобиль на диагностическом посту</title>
-              <desc id="blueprint-desc">Технический чертёж седана с метками двигателя, подвески и тормозной системы.</desc>
-              <defs>
-                <linearGradient id="car-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#F1EDE4" stop-opacity=".09"/>
-                  <stop offset="1" stop-color="#F1EDE4" stop-opacity=".01"/>
-                </linearGradient>
-                <linearGradient id="car-stroke" x1="80" y1="0" x2="710" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="#F1EDE4" stop-opacity=".38"/>
-                  <stop offset=".48" stop-color="#F1EDE4" stop-opacity=".92"/>
-                  <stop offset="1" stop-color="#FF5A1F"/>
-                </linearGradient>
-                <radialGradient id="rim-shade" cx=".38" cy=".32" r=".8">
-                  <stop offset="0" stop-color="#F1EDE4" stop-opacity=".34"/>
-                  <stop offset=".65" stop-color="#F1EDE4" stop-opacity=".05"/>
-                  <stop offset="1" stop-color="#101113" stop-opacity=".2"/>
-                </radialGradient>
-                <filter id="orange-glow" x="-200%" y="-200%" width="400%" height="400%">
-                  <feGaussianBlur stdDeviation="5" result="blur"/>
-                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-                <pattern id="blueprint-grid" width="38" height="38" patternUnits="userSpaceOnUse">
-                  <path d="M38 0H0V38" fill="none" stroke="#F1EDE4" stroke-opacity=".07" stroke-width="1"/>
-                </pattern>
-              </defs>
-
-              <rect width="760" height="560" fill="url(#blueprint-grid)" opacity=".75"/>
-              <g class="blueprint__frame" fill="none" stroke="#F1EDE4" stroke-opacity=".18">
-                <path d="M18 58V18h40M702 18h40v40M742 502v40h-40M58 542H18v-40"/>
-              </g>
-              <g class="blueprint__meta" fill="#F1EDE4" fill-opacity=".46" font-family="'Bahnschrift', 'Arial Narrow', sans-serif" font-size="10" letter-spacing="2">
-                <text x="32" y="42">ТЕХНИЧЕСКАЯ КАРТА / G12</text>
-                <text x="728" y="42" text-anchor="end">ПОСТ 03</text>
-                <text x="32" y="530">ДИАГНОСТИКА · 42 ПАРАМЕТРА</text>
-                <text x="728" y="530" text-anchor="end">16.11.2026</text>
-              </g>
-
-              <g class="blueprint__orbit" fill="none">
-                <circle cx="390" cy="342" r="250" stroke="#F1EDE4" stroke-opacity=".1" stroke-dasharray="2 10"/>
-                <circle cx="390" cy="342" r="202" stroke="#FF5A1F" stroke-opacity=".18" stroke-dasharray="1 18"/>
-                <path d="M128 342h-34M638 342h34M390 78V44M390 606v34" stroke="#F1EDE4" stroke-opacity=".18"/>
-              </g>
-
-              <line class="blueprint__scan" x1="104" y1="196" x2="690" y2="196" stroke="#D8FF45" stroke-opacity=".34" stroke-width="1"/>
-
-              <g class="blueprint__car">
-                <ellipse cx="394" cy="482" rx="300" ry="14" fill="#000" opacity=".42"/>
-
-                <path class="car-body" d="M86 392c-3-19 6-33 25-38l91-22c37-69 112-102 189-101 73 1 131 29 176 75l91 14c35 5 54 25 50 51l-6 25c-5 15-16 22-33 22h-35c-10-47-37-71-64-71s-53 24-63 71H293c-10-47-37-71-64-71s-53 24-63 71h-59c-16 0-25-11-25-26Z" fill="url(#car-fill)" stroke="url(#car-stroke)" stroke-width="2.2"/>
-                <path d="M202 332c37-63 105-93 175-92 63 1 114 24 158 63" fill="none" stroke="#F1EDE4" stroke-opacity=".23" stroke-width="1.2"/>
-
-                <g class="car-glass" fill="#D8FF45" fill-opacity=".035" stroke="#F1EDE4" stroke-opacity=".42" stroke-width="1.4">
-                  <path d="M251 312c28-47 82-73 139-74v74Z"/>
-                  <path d="M405 238c54 4 98 25 136 64v10H405Z"/>
-                </g>
-                <g class="car-details" fill="none" stroke="#F1EDE4" stroke-opacity=".36" stroke-width="1.3">
-                  <path d="M403 239v75M251 313h292"/>
-                  <path d="M405 318v73M512 323v67M198 334l-10 16M603 322l18 4"/>
-                  <path d="M88 371h66M660 366h30"/>
-                </g>
-                <path d="M672 350c10 2 15 7 17 15h-23z" fill="#FF5A1F" fill-opacity=".8"/>
-                <path d="M100 358h35v13h-35z" fill="#FF5A1F" fill-opacity=".35"/>
-
-                <g class="callout" fill="#F1EDE4" font-family="'Bahnschrift', 'Arial Narrow', sans-serif" font-size="11" letter-spacing="1.6">
-                  <g class="callout__engine">
-                    <path d="M359 158v70" stroke="#D8FF45" stroke-opacity=".6"/>
-                    <circle cx="359" cy="234" r="4" fill="#D8FF45"/>
-                    <circle cx="359" cy="234" r="10" fill="none" stroke="#D8FF45" stroke-opacity=".35"/>
-                    <text x="359" y="146" text-anchor="middle" fill-opacity=".72">ДВС / 01</text>
-                  </g>
-                  <g class="callout__suspension">
-                    <path d="M186 481v-39l-19-35" stroke="#D8FF45" stroke-opacity=".6"/>
-                    <circle cx="167" cy="403" r="4" fill="#D8FF45"/>
-                    <text x="186" y="504" text-anchor="middle" fill-opacity=".72">ПОДВЕСКА / 02</text>
-                  </g>
-                  <g class="callout__brakes">
-                    <path d="M570 481v-54" stroke="#FF5A1F" stroke-opacity=".7"/>
-                    <circle cx="570" cy="423" r="4" fill="#FF5A1F"/>
-                    <circle cx="570" cy="423" r="10" fill="none" stroke="#FF5A1F" stroke-opacity=".4"/>
-                    <text x="570" y="504" text-anchor="middle" fill-opacity=".72">ТОРМОЗА / 03</text>
-                  </g>
-                </g>
-
-                <g class="car-wheel" transform="translate(227 414)">
-                  <circle r="63" fill="#0B0C0D" stroke="#F1EDE4" stroke-opacity=".5" stroke-width="7"/>
-                  <circle r="50" fill="none" stroke="#F1EDE4" stroke-opacity=".22" stroke-dasharray="2 7"/>
-                  <circle r="42" fill="url(#rim-shade)" stroke="#F1EDE4" stroke-opacity=".5" stroke-width="1.5"/>
-                  <g class="car-wheel__spokes" stroke="#F1EDE4" stroke-opacity=".45" stroke-width="5">
-                    <path d="M0-39V-9M37-12 14-4M23 32-2 8M-23 32 2 8M-37-12-14-4"/>
-                  </g>
-                  <circle r="9" fill="#101113" stroke="#F1EDE4" stroke-opacity=".7"/>
-                  <circle r="3" fill="#FF5A1F"/>
-                </g>
-                <g class="car-wheel" transform="translate(566 414)">
-                  <circle r="63" fill="#0B0C0D" stroke="#F1EDE4" stroke-opacity=".5" stroke-width="7"/>
-                  <circle r="50" fill="none" stroke="#F1EDE4" stroke-opacity=".22" stroke-dasharray="2 7"/>
-                  <circle r="42" fill="url(#rim-shade)" stroke="#F1EDE4" stroke-opacity=".5" stroke-width="1.5"/>
-                  <g class="car-wheel__spokes" stroke="#F1EDE4" stroke-opacity=".45" stroke-width="5">
-                    <path d="M0-39V-9M37-12 14-4M23 32-2 8M-23 32 2 8M-37-12-14-4"/>
-                  </g>
-                  <circle r="9" fill="#101113" stroke="#F1EDE4" stroke-opacity=".7"/>
-                  <circle r="3" fill="#FF5A1F"/>
-                  <path d="M-48-25a52 52 0 0 1 28-16" fill="none" stroke="#FF5A1F" stroke-width="7" stroke-linecap="round"/>
-                </g>
-              </g>
-
-              <g class="blueprint__measure" fill="none" stroke="#F1EDE4" stroke-opacity=".24">
-                <path d="M88 466h656M88 459v14M744 459v14"/>
-                <path d="M227 459v14M566 459v14"/>
-              </g>
-              <text x="416" y="492" text-anchor="middle" fill="#F1EDE4" fill-opacity=".38" font-family="'Bahnschrift', 'Arial Narrow', sans-serif" font-size="9" letter-spacing="1.8">КОЛЕСНАЯ БАЗА · 3 124 ММ</text>
-            </svg>
+            <div class="hero-lab" data-hero-lab>
+              <div class="hero-lab__stage">
+                <span class="hero-lab__code">G12 / VEHICLE SCAN <br> <small>ИНТЕРАКТИВНАЯ МОДЕЛЬ</small></span>
+                <img class="hero-lab__car" src="assets/hero-car.svg" alt="Графитовый автомобиль в ракурсе три четверти" width="760" height="470">
+                <div class="hero-lab__scan" aria-hidden="true"></div>
+                <a class="hero-lab__point" style="--x:29%;--y:56%" href="#service-engine" data-unit="engine" aria-label="Двигатель — перейти к услуге"><span>01</span></a>
+                <a class="hero-lab__point" style="--x:45%;--y:78%" href="#service-brakes" data-unit="brakes" aria-label="Тормоза — перейти к услуге"><span>02</span></a>
+                <a class="hero-lab__point" style="--x:82%;--y:65%" href="#service-suspension" data-unit="suspension" aria-label="Подвеска — перейти к услуге"><span>03</span></a>
+                <a class="hero-lab__point" style="--x:61%;--y:44%" href="#service-electric" data-unit="electric" aria-label="Электрика — перейти к услуге"><span>04</span></a>
+              </div>
+              <div class="hero-lab__info"><div><small data-hero-code>G12 / READY</small><strong data-hero-name>Выберите узел</strong><p data-hero-desc>Наведите на метку или выберите услугу ниже.</p></div><button type="button" class="hero-lab__scan-btn" data-scan aria-pressed="false">Запустить сканирование</button></div>
+              <nav class="hero-lab__links" aria-label="Узлы автомобиля"><a href="#service-engine" data-unit="engine">01 ДВС</a><a href="#service-brakes" data-unit="brakes">02 Тормоза</a><a href="#service-suspension" data-unit="suspension">03 Подвеска</a><a href="#service-electric" data-unit="electric">04 Электрика</a></nav>
+            </div>
 
             <figcaption class="diagnostic-card__foot">
-              <span><i class="status-dot status-dot--signal" aria-hidden="true"></i> Все узлы проверены</span>
+              <span><i class="status-dot status-dot--signal" aria-hidden="true"></i> Интерактивная схема</span>
               <span>8 постов · 12 лет</span>
             </figcaption>
           </figure>
@@ -268,7 +168,7 @@
         </header>
 
         <div class="services__grid">
-          <article class="service service--feature" data-reveal>
+          <article class="service service--feature" data-reveal id="service-diagnostics">
             <div class="service__top">
               <span class="service__index">01</span>
               <span class="service__icon" aria-hidden="true">
@@ -285,16 +185,17 @@
                 <svg viewBox="0 0 320 96" preserveAspectRatio="none" focusable="false">
                   <path class="scope__line" d="M0 68h24l7-30 9 45 10-59 9 42 12-14 14 8 9-31 11 46 12-42 9 26 13-8 11 26 10-36 8 24 15-6 10 16 11-28 8 30 12-18 9 12 12-4 9 18 10-24 13 15 8-9 12 4 9-14 15 9 16-5" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
                 </svg>
-                <div class="scope__meta"><span>ДАННЫЕ</span><span>0.00 ms</span></div>
+                <div class="scope__meta"><span>ДАННЫЕ</span><span data-scope-value>ДЕМО</span></div>
               </div>
             </div>
+            <button class="scope-control" type="button" data-scope-control aria-pressed="false">Запустить демо-диагностику <span>▶</span></button>
             <div class="service__meta">
               <span>от 1 500 ₽</span><span>≈ 1 час</span><span>OBD-II · мультимарочный</span>
             </div>
             <button class="service__action" type="button" data-preset="diagnostics" aria-label="Добавить в смету: компьютерная диагностика">Добавить в смету <span aria-hidden="true">↗</span></button>
           </article>
 
-          <article class="service" data-reveal>
+          <article class="service" data-reveal id="service-maintenance">
             <div class="service__top">
               <span class="service__index">02</span>
               <span class="service__icon" aria-hidden="true">
@@ -303,11 +204,12 @@
             </div>
             <h3>ТО и замена масла</h3>
             <p>Регламентное обслуживание с осмотром по 30 пунктам. Ваши расходники или наши — без разницы.</p>
+            <button class="unit-lab" type="button" data-unit-lab aria-pressed="false"><span class="unit-lab__head">G12 / OIL CIRCUIT<span data-lab-status>СТОП</span></span><svg viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path d="M62 28h196v85l-22 22H84l-22-22Z" fill="#28323a" stroke="#8b9ba6" stroke-width="2"/><path d="M88 43h144v61H88Z" fill="#10171c" stroke="#53636e"/><path d="M100 121h120" stroke="#805020" stroke-width="16" stroke-linecap="round"/><path d="M106 119H79V54h162v65h-25M125 54v49h70V54" fill="none" stroke="#52616a" stroke-width="8" stroke-linejoin="round"/><path class="lab-oil" d="M106 119H79V54h162v65h-25M125 54v49h70V54" fill="none" stroke="#ffb341" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 13"/><circle cx="160" cy="79" r="17" fill="#56636c" stroke="#b6c3ca" stroke-width="2"/><path d="M160 69v20m-10-10h20" stroke="#f1ede4" stroke-width="3"/></svg><span class="unit-lab__caption">Циркуляция масла <span>▶</span></span></button>
             <div class="service__meta"><span>от 2 200 ₽</span><span>≈ 1,5 часа</span></div>
             <button class="service__action" type="button" data-preset="maintenance" aria-label="Добавить в смету: ТО и замена масла">Добавить в смету <span aria-hidden="true">↗</span></button>
           </article>
 
-          <article class="service service--brake" data-reveal>
+          <article class="service service--brake" data-reveal id="service-brakes">
             <div class="service__top">
               <span class="service__index">03</span>
               <span class="service__index">BRAKE LAB / 03</span>
@@ -344,7 +246,7 @@
             <button class="service__action" type="button" data-preset="brakes" aria-label="Добавить в смету: тормозная система">Добавить в смету <span aria-hidden="true">↗</span></button>
           </article>
 
-          <article class="service" data-reveal>
+          <article class="service" data-reveal id="service-suspension">
             <div class="service__top">
               <span class="service__index">04</span>
               <span class="service__icon" aria-hidden="true">
@@ -353,11 +255,12 @@
             </div>
             <h3>Подвеска и рулевое</h3>
             <p>Стуки, крены и вибрации. Диагностируем на стенде и меняем только то, что действительно изношено.</p>
+            <button class="unit-lab" type="button" data-unit-lab aria-pressed="false"><span class="unit-lab__head">G12 / DAMPER LAB<span data-lab-status>СТОП</span></span><svg viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path d="M75 26h170M75 138h170" stroke="#536069" stroke-width="8" stroke-linecap="round"/><g class="lab-susp-top"><rect x="115" y="19" width="90" height="12" rx="4" fill="#c0cbd0"/><path d="M160 31v77" stroke="#c0cbd0" stroke-width="10"/></g><rect x="144" y="80" width="32" height="54" rx="5" fill="#576570" stroke="#c0cbd0" stroke-width="2"/><path class="lab-spring" d="M118 36 201 43 118 53 201 63 118 73 201 83 118 93 201 103 118 113 201 123" fill="none" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="115" y="131" width="90" height="12" rx="4" fill="#a8b6bf"/><path d="M224 36v86m-5-8 5 8 5-8" stroke="#d8ff45" fill="none" stroke-width="2"/></svg><span class="unit-lab__caption">Работа амортизатора <span>▶</span></span></button>
             <div class="service__meta"><span>от 4 200 ₽</span><span>≈ 3 часа</span></div>
             <button class="service__action" type="button" data-preset="suspension" aria-label="Добавить в смету: подвеска и рулевое">Добавить в смету <span aria-hidden="true">↗</span></button>
           </article>
 
-          <article class="service" data-reveal>
+          <article class="service" data-reveal id="service-engine">
             <div class="service__top">
               <span class="service__index">05</span>
               <span class="service__icon" aria-hidden="true">
@@ -366,11 +269,12 @@
             </div>
             <h3>ДВС и ГРМ</h3>
             <p>От замены ремня до разбора двигателя. Согласуем каждый этап и показываем изношенные детали.</p>
+            <button class="unit-lab" type="button" data-unit-lab aria-pressed="false"><span class="unit-lab__head">G12 / ENGINE LAB<span data-lab-status>СТОП</span></span><svg viewBox="0 0 320 160" aria-hidden="true" focusable="false"><rect x="55" y="18" width="210" height="111" rx="8" fill="#293137" stroke="#85929a"/><path d="M65 30h190M65 118h190" stroke="#5d6b73" stroke-width="4"/><g fill="#11171c" stroke="#86939c"><rect x="77" y="30" width="69" height="78" rx="3"/><rect x="174" y="30" width="69" height="78" rx="3"/></g><g class="lab-piston lab-piston--a"><rect x="83" y="39" width="57" height="29" rx="4" fill="#aebbc2" stroke="#e2e8eb"/><path d="M86 47h51M86 54h51" stroke="#46535e" stroke-width="3"/><path d="M111 67v48" stroke="#aebbc2" stroke-width="9"/></g><g class="lab-piston lab-piston--b"><rect x="180" y="39" width="57" height="29" rx="4" fill="#aebbc2" stroke="#e2e8eb"/><path d="M183 47h51M183 54h51" stroke="#46535e" stroke-width="3"/><path d="M208 67v48" stroke="#aebbc2" stroke-width="9"/></g><path d="M72 119h175" stroke="#7f929f" stroke-width="13"/><g class="lab-crank" style="transform-origin:111px 119px"><circle cx="111" cy="119" r="23" fill="#49545c" stroke="#b0bbc2" stroke-width="3"/><path d="M111 100v38" stroke="#ff5a1f" stroke-width="7"/><circle cx="111" cy="119" r="6" fill="#11171c"/></g><g class="lab-crank" style="transform-origin:208px 119px"><circle cx="208" cy="119" r="23" fill="#49545c" stroke="#b0bbc2" stroke-width="3"/><path d="M189 119h38" stroke="#ff5a1f" stroke-width="7"/></g></svg><span class="unit-lab__caption">Движение поршней <span>▶</span></span></button>
             <div class="service__meta"><span>от 7 200 ₽</span><span>от 4 часов</span></div>
             <button class="service__action" type="button" data-preset="timing" aria-label="Добавить в смету: ремонт ДВС и ГРМ">Добавить в смету <span aria-hidden="true">↗</span></button>
           </article>
 
-          <article class="service" data-reveal>
+          <article class="service" data-reveal id="service-climate">
             <div class="service__top">
               <span class="service__index">06</span>
               <span class="service__icon" aria-hidden="true">
@@ -379,8 +283,16 @@
             </div>
             <h3>Климат и кондиционер</h3>
             <p>Заправка, поиск утечек, компрессор, радиатор. Вернём салон в состояние «как в первый день».</p>
+            <button class="unit-lab" type="button" data-unit-lab aria-pressed="false"><span class="unit-lab__head">G12 / AIR FLOW<span data-lab-status>СТОП</span></span><svg viewBox="0 0 320 160" aria-hidden="true" focusable="false"><circle cx="104" cy="80" r="65" fill="#252e35" stroke="#788994" stroke-width="3"/><circle cx="104" cy="80" r="55" fill="#131a20" stroke="#4e5e68"/><g class="lab-fan" style="transform-origin:104px 80px" fill="#a7b6bf" stroke="#d6e0e5"><path id="lab-blade" d="M104 72Q73 55 95 29Q113 21 121 44L113 73Z"/><use href="#lab-blade" transform="rotate(72 104 80)"/><use href="#lab-blade" transform="rotate(144 104 80)"/><use href="#lab-blade" transform="rotate(216 104 80)"/><use href="#lab-blade" transform="rotate(288 104 80)"/><circle cx="104" cy="80" r="11" fill="#26333b"/></g><g class="lab-air" fill="none" stroke="#8fdfff" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 9"><path d="M178 49q30-16 58 0t59 0M178 80q30-16 58 0t59 0M178 111q30-16 58 0t59 0"/></g></svg><span class="unit-lab__caption">Воздушный поток <span>▶</span></span></button>
             <div class="service__meta"><span>от 2 900 ₽</span><span>≈ 1,5 часа</span></div>
             <button class="service__action" type="button" data-preset="climate" aria-label="Добавить в смету: климат и кондиционер">Добавить в смету <span aria-hidden="true">↗</span></button>
+          </article>
+
+          <article class="service" id="service-electric" data-reveal>
+            <div class="service__top"><span class="service__index">07</span><span class="service__index">ECU / 07</span></div>
+            <h3>Электрика</h3><p>Проверка цепей, датчиков и электронных блоков. Локализуем неисправность.</p>
+            <button class="unit-lab" type="button" data-unit-lab aria-pressed="false"><span class="unit-lab__head">G12 / ECU<span data-lab-status>СТОП</span></span><svg viewBox="0 0 320 160" aria-hidden="true" focusable="false"><rect x="114" y="47" width="92" height="66" rx="7" fill="#34414a" stroke="#a3b4be" stroke-width="2"/><rect x="127" y="59" width="66" height="42" rx="3" fill="#141c22" stroke="#d8ff45"/><text x="160" y="85" fill="#d8ff45" text-anchor="middle" font-size="13" font-family="monospace">ECU</text><g stroke="#52656e" stroke-width="5" fill="none"><path d="M114 64H75V30H35M114 91H75v40H35M206 64h39V30h40M206 91h39v40h40"/></g><g class="lab-electric" stroke="#d8ff45" stroke-width="3" fill="none" stroke-dasharray="9 14"><path d="M35 30h40v34h39M35 131h40V91h39M206 64h39V30h40M206 91h39v40h40"/></g><g fill="#ff5a1f" stroke="#d1dce0"><circle cx="35" cy="30" r="8"/><circle cx="35" cy="131" r="8"/><circle cx="285" cy="30" r="8"/><circle cx="285" cy="131" r="8"/></g></svg><span class="unit-lab__caption">Импульсы в цепи <span>▶</span></span></button>
+            <div class="service__meta"><span>от 2 400 ₽</span><span>≈ 1,5 часа</span></div><button class="service__action" type="button" data-preset="electric" aria-label="Добавить в смету: электрика">Добавить в смету <span aria-hidden="true">↗</span></button>
           </article>
 
           <article class="service service--cta" data-reveal>

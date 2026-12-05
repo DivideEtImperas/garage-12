@@ -1,0 +1,302 @@
+{
+  "summary": {
+    "total": 54,
+    "passed": 54,
+    "failed": 0,
+    "consoleErrors": [],
+    "pageAudit": {
+      "duplicates": [],
+      "anchors": 31,
+      "brokenAnchors": [],
+      "resources": [],
+      "externalResources": [],
+      "unlabeledInputs": 0,
+      "unnamedButtons": 0,
+      "sections": [
+        "top",
+        "services",
+        "approach",
+        "calculator",
+        "process",
+        "faq",
+        "contacts"
+      ],
+      "h1": "Ремонт с точным расчётом",
+      "jsonLd": 1
+    },
+    "generatedAt": "2026-12-03T19:15:35.880Z"
+  },
+  "failures": [],
+  "results": [
+    {
+      "name": "Один H1",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Язык ru",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Нет дублирующихся id",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Все внутренние ссылки ведут к существующим id",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Нет внешних ресурсов",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Все поля имеют подписи",
+      "pass": true,
+      "details": "0"
+    },
+    {
+      "name": "Все кнопки имеют имя",
+      "pass": true,
+      "details": "0"
+    },
+    {
+      "name": "Секции на месте",
+      "pass": true,
+      "details": "top, services, approach, calculator, process, faq, contacts"
+    },
+    {
+      "name": "Смета по умолчанию: 1 500 ₽",
+      "pass": true,
+      "details": "{\"total\":\"1 500 ₽\",\"range\":\"Ориентир: 1 500 ₽ – 1 700 ₽\",\"count\":\"1\",\"hours\":\"1\",\"disabled\":false}"
+    },
+    {
+      "name": "Смета по умолчанию: 1 работа",
+      "pass": true,
+      "details": "{\"total\":\"1 500 ₽\",\"range\":\"Ориентир: 1 500 ₽ – 1 700 ₽\",\"count\":\"1\",\"hours\":\"1\",\"disabled\":false}"
+    },
+    {
+      "name": "Смета по умолчанию: 1 час",
+      "pass": true,
+      "details": "{\"total\":\"1 500 ₽\",\"range\":\"Ориентир: 1 500 ₽ – 1 700 ₽\",\"count\":\"1\",\"hours\":\"1\",\"disabled\":false}"
+    },
+    {
+      "name": "Кнопка записи активна",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "2 работы: подитог 4 900 ₽",
+      "pass": true,
+      "details": "{\"total\":\"4 700 ₽\",\"subtotal\":\"4 900 ₽\",\"discount\":\"− 200 ₽\",\"percent\":\"5%\",\"hours\":\"3\",\"count\":\"2\",\"word\":\"работы\"}"
+    },
+    {
+      "name": "2 работы: скидка 5%",
+      "pass": true,
+      "details": "{\"total\":\"4 700 ₽\",\"subtotal\":\"4 900 ₽\",\"discount\":\"− 200 ₽\",\"percent\":\"5%\",\"hours\":\"3\",\"count\":\"2\",\"word\":\"работы\"}"
+    },
+    {
+      "name": "2 работы: итог 4 700 ₽",
+      "pass": true,
+      "details": "{\"total\":\"4 700 ₽\",\"subtotal\":\"4 900 ₽\",\"discount\":\"− 200 ₽\",\"percent\":\"5%\",\"hours\":\"3\",\"count\":\"2\",\"word\":\"работы\"}"
+    },
+    {
+      "name": "2 работы: 3 часа",
+      "pass": true,
+      "details": "{\"total\":\"4 700 ₽\",\"subtotal\":\"4 900 ₽\",\"discount\":\"− 200 ₽\",\"percent\":\"5%\",\"hours\":\"3\",\"count\":\"2\",\"word\":\"работы\"}"
+    },
+    {
+      "name": "Склонение: 2 работы",
+      "pass": true,
+      "details": "работы"
+    },
+    {
+      "name": "4 работы SUV: итог 14 200 ₽",
+      "pass": true,
+      "details": "{\"total\":\"14 200 ₽\",\"subtotal\":\"15 800 ₽\",\"discount\":\"− 1 600 ₽\",\"percent\":\"10%\",\"hours\":\"7\",\"range\":\"Ориентир: 14 200 ₽ – 16 300 ₽\",\"rows\":4}"
+    },
+    {
+      "name": "4 работы SUV: подитог 15 800 ₽",
+      "pass": true,
+      "details": "{\"total\":\"14 200 ₽\",\"subtotal\":\"15 800 ₽\",\"discount\":\"− 1 600 ₽\",\"percent\":\"10%\",\"hours\":\"7\",\"range\":\"Ориентир: 14 200 ₽ – 16 300 ₽\",\"rows\":4}"
+    },
+    {
+      "name": "4 работы SUV: скидка 10%",
+      "pass": true,
+      "details": "{\"total\":\"14 200 ₽\",\"subtotal\":\"15 800 ₽\",\"discount\":\"− 1 600 ₽\",\"percent\":\"10%\",\"hours\":\"7\",\"range\":\"Ориентир: 14 200 ₽ – 16 300 ₽\",\"rows\":4}"
+    },
+    {
+      "name": "4 работы SUV: 7 часов",
+      "pass": true,
+      "details": "{\"total\":\"14 200 ₽\",\"subtotal\":\"15 800 ₽\",\"discount\":\"− 1 600 ₽\",\"percent\":\"10%\",\"hours\":\"7\",\"range\":\"Ориентир: 14 200 ₽ – 16 300 ₽\",\"rows\":4}"
+    },
+    {
+      "name": "4 работы SUV: 4 строки сметы",
+      "pass": true,
+      "details": "4"
+    },
+    {
+      "name": "Диапазон обновлён",
+      "pass": true,
+      "details": "Ориентир: 14 200 ₽ – 16 300 ₽"
+    },
+    {
+      "name": "Без работ итог —",
+      "pass": true,
+      "details": "—"
+    },
+    {
+      "name": "Без работ кнопка заблокирована",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Без работ пустое состояние",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Смета переносится в форму",
+      "pass": true,
+      "details": "{\"service\":\"estimate\",\"summaryVisible\":true,\"summary\":\"Кроссовер / SUV: Тормозная система. Итого 4 600 ₽ без запчастей.\",\"focused\":\"name\"}"
+    },
+    {
+      "name": "Фокус переходит в форму",
+      "pass": true,
+      "details": "name"
+    },
+    {
+      "name": "Форма: 4 ошибки обязательных полей",
+      "pass": true,
+      "details": "[\"Укажите имя — хотя бы 2 символа\",\"Введите телефон: 10–11 цифр\",\"Выберите услугу\",\"Нужно согласие на обработку данных\"]"
+    },
+    {
+      "name": "Форма: aria-invalid выставлен",
+      "pass": true,
+      "details": "4"
+    },
+    {
+      "name": "Форма: фокус на первом невалидном поле",
+      "pass": true,
+      "details": "name"
+    },
+    {
+      "name": "Форма: успешное состояние",
+      "pass": true,
+      "details": "{\"successVisible\":true,\"bodyHidden\":true,\"name\":\"Алексей\",\"focused\":\"form-success\",\"live\":\"Данные заполнены корректно. Демонстрационная форма не отправляет заявку на сервер.\"}"
+    },
+    {
+      "name": "Форма: имя в подтверждении",
+      "pass": true,
+      "details": "Алексей"
+    },
+    {
+      "name": "Форма: фокус на подтверждении",
+      "pass": true,
+      "details": "form-success"
+    },
+    {
+      "name": "Форма: сброс возвращает поля",
+      "pass": true,
+      "details": "{\"bodyVisible\":true,\"successHidden\":true,\"name\":\"\",\"focused\":\"name\"}"
+    },
+    {
+      "name": "Форма: фокус на имени после сброса",
+      "pass": true,
+      "details": "name"
+    },
+    {
+      "name": "Меню открывается",
+      "pass": true,
+      "details": "{\"expanded\":\"true\",\"height\":774,\"visibleLinks\":5,\"bodyLocked\":true,\"focused\":\"Услуги\"}"
+    },
+    {
+      "name": "В меню видны все 5 ссылок",
+      "pass": true,
+      "details": "5"
+    },
+    {
+      "name": "Скролл страницы заблокирован",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Фокус в первом пункте меню",
+      "pass": true,
+      "details": "Услуги"
+    },
+    {
+      "name": "Меню закрывается по ссылке",
+      "pass": true,
+      "details": "{\"expanded\":\"false\",\"bodyLocked\":false,\"focusedTag\":\"BODY\"}"
+    },
+    {
+      "name": "FAQ раскрывается",
+      "pass": true,
+      "details": "{\"open\":true,\"answerHeight\":93,\"color\":\"rgb(16, 17, 19)\",\"bg\":\"rgb(241, 237, 228)\"}"
+    },
+    {
+      "name": "FAQ-текст не белый на белом",
+      "pass": true,
+      "details": "rgb(16, 17, 19)"
+    },
+    {
+      "name": "Политика открывается",
+      "pass": true,
+      "details": "{\"open\":true,\"focused\":true}"
+    },
+    {
+      "name": "Политика закрывается и возвращает фокус",
+      "pass": true,
+      "details": "{\"open\":false,\"focusedPrivacy\":true}"
+    },
+    {
+      "name": "Нет горизонтального скролла на 320–1440",
+      "pass": true,
+      "details": "320:305/305, 360:345/345, 390:375/375, 768:753/753, 820:805/805, 1024:1009/1009, 1440:1425/1425"
+    },
+    {
+      "name": "Reduced motion: контент виден без анимаций",
+      "pass": true,
+      "details": "{\"titleTransform\":\"none\",\"titleOpacity\":\"1\",\"revealOpacity\":\"1\",\"revealTransform\":\"none\"}"
+    },
+    {
+      "name": "Hero: автомобиль загружен",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Hero: метки имеют цели",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Hero: метка обновляет описание",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Hero: сканирование старт/стоп",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Узлы: пять демонстраций старт/стоп",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Осциллограф запускается",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Тормозная карточка сохранена",
+      "pass": true,
+      "details": ""
+    }
+  ]
+}

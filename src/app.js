@@ -863,3 +863,57 @@
   const year = $("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+/* v1.2–1.3: user-activated technical demos */
+(() => {
+  'use strict';
+  const hero = document.querySelector('[data-hero-lab]');
+  if (hero) {
+    const units = {
+      engine: ['01 / ДВС', 'Двигатель и ГРМ', 'Диагностика, обслуживание и ремонт двигателя.'],
+      brakes: ['02 / BRAKE LAB', 'Тормозная система', 'Диски, колодки, суппорты и тормозная жидкость.'],
+      suspension: ['03 / CHASSIS', 'Подвеска и рулевое', 'Проверка амортизаторов, шарниров и рулевого управления.'],
+      electric: ['04 / ECU', 'Электрика', 'Диагностика электронных блоков, цепей и датчиков.']
+    };
+    const links = [...hero.querySelectorAll('[data-unit]')];
+    const select = key => {
+      const unit = units[key]; if (!unit) return;
+      hero.querySelector('[data-hero-code]').textContent = unit[0];
+      hero.querySelector('[data-hero-name]').textContent = unit[1];
+      hero.querySelector('[data-hero-desc]').textContent = unit[2];
+      links.forEach(link => link.classList.toggle('is-selected',link.dataset.unit===key));
+    };
+    links.forEach(link => {
+      ['pointerenter','focus','click'].forEach(event => link.addEventListener(event,() => select(link.dataset.unit)));
+      link.addEventListener('click',() => {const target=document.querySelector(link.hash); if(target){target.setAttribute('tabindex','-1'); target.focus({preventScroll:true});}});
+    });
+    const scan = hero.querySelector('[data-scan]'); let timer;
+    const stop = () => {clearTimeout(timer);hero.classList.remove('is-scanning');scan.setAttribute('aria-pressed','false');scan.textContent='Запустить сканирование';};
+    scan.addEventListener('click',() => {
+      if(hero.classList.contains('is-scanning')) return stop();
+      hero.classList.add('is-scanning');scan.setAttribute('aria-pressed','true');scan.textContent='Остановить сканирование';timer=setTimeout(stop,5600);
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+    if('IntersectionObserver' in window) new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe(hero);
+  }
+  const demos = [...document.querySelectorAll('[data-unit-lab]')];
+  const scopeControl = document.querySelector('[data-scope-control]');
+  const scope = document.querySelector('.scope');
+  const state = new Map();
+  const render = (el,on) => {
+    el.setAttribute('aria-pressed',String(on));
+    if(el===scopeControl && scope){scope.classList.toggle('is-running',on);scope.querySelector('[data-scope-value]').textContent=on?'LIVE / ДЕМО':'ДЕМО';el.innerHTML=on?'Остановить демо-диагностику <span>■</span>':'Запустить демо-диагностику <span>▶</span>';}
+    else {el.classList.toggle('is-running',on);el.querySelector('[data-lab-status]').textContent=on?'АКТИВНО':'СТОП';el.querySelector('.unit-lab__caption span').textContent=on?'■':'▶';}
+  };
+  const controls = [...demos,...(scopeControl?[scopeControl]:[])];
+  const stop = el => {const st=state.get(el);st.hover=false;st.latched=false;render(el,false);};
+  controls.forEach(el=>{
+    const st={hover:false,latched:false};state.set(el,st);
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){st.hover=true;render(el,true);}});
+    el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){st.hover=false;render(el,st.latched);}});
+    el.addEventListener('click',()=>{if(st.hover&&!st.latched){st.hover=false;render(el,false);}else {st.latched=!st.latched;render(el,st.latched||st.hover);}});
+    el.addEventListener('keydown',e=>{if(e.key==='Escape')stop(el);});
+  });
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)stop(entry.target);}));controls.forEach(el=>observer.observe(el));}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)controls.forEach(stop);});
+})();
