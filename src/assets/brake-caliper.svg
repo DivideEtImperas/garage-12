@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 440" role="img" aria-label="Детализированная иллюстрация красного тормозного суппорта">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#620a10"/><stop offset=".16" stop-color="#c51b23"/><stop offset=".37" stop-color="#ff4945"/><stop offset=".55" stop-color="#d91d25"/><stop offset=".8" stop-color="#a90e17"/><stop offset="1" stop-color="#50070c"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="1" y2=".22"><stop stop-color="#ff7467"/><stop offset=".19" stop-color="#e52c31"/><stop offset=".45" stop-color="#ca151d"/><stop offset=".75" stop-color="#a80e16"/><stop offset="1" stop-color="#6c080f"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffaca0"/><stop offset=".22" stop-color="#f34b46"/><stop offset=".53" stop-color="#8d1117"/><stop offset=".8" stop-color="#e0443b"/><stop offset="1" stop-color="#55070c"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f4e9"/><stop offset=".3" stop-color="#7c8287"/><stop offset=".55" stop-color="#d0d5d5"/><stop offset="1" stop-color="#343b40"/></linearGradient>
+ <radialGradient id="piston"><stop stop-color="#17191d"/><stop offset=".55" stop-color="#32383c"/><stop offset=".69" stop-color="#737b7e"/><stop offset=".84" stop-color="#292e33"/><stop offset="1" stop-color="#101113"/></radialGradient>
+ <filter id="shade" x="-20%" y="-15%" width="145%" height="135%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#160004" flood-opacity=".75"/></filter>
+</defs>
+<!-- Rear casting and mounting lugs, separated from the front bridge. -->
+<path d="M50 24Q72 12 96 24L118 41 142 44 177 87 194 147 205 218 194 296 177 353 143 396 119 400 96 417Q72 429 50 416L35 395 46 373 75 361Q130 220 75 79L46 67 35 45Z" fill="#580a10" stroke="#9b2024" stroke-width="2"/>
+<path d="M124 90Q154 72 177 96L196 122 199 161 188 176 199 199 202 245 189 268 199 282 193 319 177 343Q155 363 124 347L140 293 149 221 140 151Z" fill="url(#body)" stroke="#e43a37" stroke-width="2"/>
+<g fill="url(#steel)" stroke="#3b1114" stroke-width="3"><circle cx="174" cy="112" r="18"/><circle cx="188" cy="220" r="18"/><circle cx="174" cy="328" r="18"/></g><g fill="url(#piston)"><circle cx="174" cy="112" r="11"/><circle cx="188" cy="220" r="11"/><circle cx="174" cy="328" r="11"/></g>
+<!-- Pad edge and machined contact points -->
+<path d="M39 59Q109 220 39 381L49 386Q123 220 49 54Z" fill="#292c30" stroke="#77777a" stroke-width="2"/>
+<path d="M50 64Q116 220 50 376" fill="none" stroke="#c2c2bd" stroke-width="2" stroke-dasharray="3 4"/>
+<!-- Main curved forged housing -->
+<path filter="url(#shade)" d="M43 32Q53 19 76 25L103 38 124 64Q150 110 164 160Q176 220 164 280Q150 330 124 376L103 402 76 415Q53 421 43 408L30 389 35 369 50 355Q100 220 50 85L35 71 30 51Z" fill="url(#body)" stroke="#4e070d" stroke-width="3"/>
+<path d="M43 35Q62 25 81 36L104 49Q146 109 155 167Q168 220 155 273Q146 331 104 391L81 404Q62 415 43 405L39 389 49 370Q106 220 49 70L39 51Z" fill="url(#edge)"/>
+<path d="M53 51Q65 40 85 51L104 63Q141 124 150 178Q159 220 150 262Q141 316 104 377L85 389Q65 400 53 389L56 373Q111 220 56 67Z" fill="url(#face)" stroke="#ec514b" stroke-width="1.5"/>
+<path d="M64 70Q121 220 64 370" fill="none" stroke="#ff9183" stroke-width="2.3" opacity=".8"/>
+<path d="M100 67Q153 147 153 220Q153 293 100 373" fill="none" stroke="#71080e" stroke-width="4" opacity=".6"/>
+<path d="M108 74Q157 151 157 220Q157 289 108 366" fill="none" stroke="#fa5c50" stroke-width="1.4"/>
+<g fill="#a41019" stroke="#f05a50" stroke-width="1.5"><path d="M48 38l22-8 12 9-28 15Z"/><path d="M48 402l22 8 12-9-28-15Z"/></g>
+<g fill="url(#steel)" stroke="#601014" stroke-width="2"><circle cx="61" cy="43" r="7"/><circle cx="61" cy="397" r="7"/></g><g fill="#36383b"><path d="M58 40h6v6h-6Z"/><path d="M58 394h6v6h-6Z"/></g>
+<!-- Bleeder and hydraulic crossover tube -->
+<path d="M112 50l10-15 9 5-7 17Z" fill="url(#steel)" stroke="#272c30" stroke-width="1.5"/><path d="M120 37l4-9 10 5-4 9Z" fill="#24272b" stroke="#5d6468"/>
+<path d="M144 70Q190 72 202 135L208 220 202 305Q190 368 144 370" fill="none" stroke="#26070b" stroke-width="8" stroke-linecap="round"/><path d="M144 70Q190 72 202 135L208 220 202 305Q190 368 144 370" fill="none" stroke="url(#steel)" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(119 220) rotate(90)"><text text-anchor="middle" y="0" font-family="Arial,sans-serif" font-size="25" font-weight="800" letter-spacing="1" fill="#f7eee7">G12</text><text text-anchor="middle" y="13" font-family="Arial,sans-serif" font-size="7" font-weight="bold" letter-spacing="2" fill="#f7eee7">BRAKE LAB</text></g>
+</svg>

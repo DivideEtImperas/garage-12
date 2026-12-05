@@ -4307,3 +4307,12 @@ body { min-width:0; }
 .hero-lab__car[hidden],.hero-lab__photo-fallback[hidden]{display:none;}
 .approach .brake-demo__caliper {width:29%;height:88%;right:5%;filter:drop-shadow(-5px 5px 5px #000b);}
 .approach .brake-demo__disc {width:75%;left:7%;}
+
+/* v1.3.3 — full caliper housing and uniform service lab */
+.approach .brake-demo__caliper {width:39%;height:78%;right:2%;filter:drop-shadow(-6px 6px 6px #000b);}
+.approach .brake-demo__caliper img {object-fit:contain;object-position:center;}
+.approach .brake-demo__disc {width:75%;left:5%;}
+.unit-lab .lab-brake-rotor {transform-origin:150px 80px;animation:lab-spin 2s linear infinite;}
+.unit-lab .lab-brake-pad {animation:lab-pad .85s ease-in-out infinite alternate;}
+@keyframes lab-pad {to {transform:translateX(-4px);stroke:#ff5a1f;}}
+#service-brakes .service__brake-link {margin:0 0 12px;align-self:flex-start;}
