@@ -902,7 +902,7 @@
   const state = new Map();
   const render = (el,on) => {
     el.setAttribute('aria-pressed',String(on));
-    if(el===scopeControl && scope){scope.classList.toggle('is-running',on);scope.querySelector('[data-scope-value]').textContent=on?'LIVE / ДЕМО':'ДЕМО';el.innerHTML=on?'Остановить демо-диагностику <span>■</span>':'Запустить демо-диагностику <span>▶</span>';}
+    if(el===scopeControl && scope){scope.classList.toggle('is-running',on);el.classList.toggle('is-running',on);el.querySelector('[data-scope-value]').textContent=on?'АКТИВНО':'СТОП';el.querySelector('.unit-lab__caption span').textContent=on?'■':'▶';}
     else {el.classList.toggle('is-running',on);el.querySelector('[data-lab-status]').textContent=on?'АКТИВНО':'СТОП';el.querySelector('.unit-lab__caption span').textContent=on?'■':'▶';}
   };
   const controls = [...demos,...(scopeControl?[scopeControl]:[])];
