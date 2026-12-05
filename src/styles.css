@@ -4291,3 +4291,19 @@ body { min-width:0; }
 /* Existing decorative loops are now static until interaction. */
 .eyebrow__dot,.hero__scroll-line::after,.ticker__track,.assembly__rotor,.assembly__dot circle { animation-play-state:paused; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .ticker:hover .ticker__track,.assembly:hover .assembly__rotor,.assembly:hover .assembly__dot circle,.hero__scroll:hover .hero__scroll-line::after { animation-play-state:running; } }
+
+/* v1.3.1 — brake lab returned to approach */
+.approach .brake-demo { color:var(--paper); background:#101113; overflow:hidden; }
+.approach .brake-demo__stage { aspect-ratio:1.16; }
+.approach .brake-demo__hint { color:#bdb9b0; margin:0; }
+.approach .brake-demo__controls button { color:var(--paper); }
+.approach .brake-demo__controls button[aria-pressed=true] { color:var(--ink); }
+
+/* v1.3.2 — photographic hero and larger brake assembly */
+.hero-lab__car {object-fit:cover; filter:brightness(.78) saturate(.72); object-position:center;}
+.hero-lab__code {z-index:3;text-shadow:0 1px 5px #000;background:#101113bb;padding:6px 8px;}
+.hero-lab__credit {position:absolute;bottom:5px;left:8px;z-index:3;font-size:10px;color:#fff;background:#101113d9;padding:3px 6px;}
+.hero-lab__photo-fallback {position:absolute;inset:30% 20%;text-align:center;color:var(--paper);font-size:13px;}
+.hero-lab__car[hidden],.hero-lab__photo-fallback[hidden]{display:none;}
+.approach .brake-demo__caliper {width:29%;height:88%;right:5%;filter:drop-shadow(-5px 5px 5px #000b);}
+.approach .brake-demo__disc {width:75%;left:7%;}

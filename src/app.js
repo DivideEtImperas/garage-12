@@ -917,3 +917,17 @@
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)stop(entry.target);}));controls.forEach(el=>observer.observe(el));}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)controls.forEach(stop);});
 })();
+
+// Photo: prefer a local copy; otherwise load the attributed original online.
+(() => {
+ const photo = document.querySelector('[data-photo-url]');
+ if (!photo) return;
+ const message = document.querySelector('.hero-lab__photo-fallback');
+ let attempted = false;
+ const fallback = () => {
+   if (!attempted) { attempted = true; photo.src = photo.dataset.photoUrl; }
+   else { photo.hidden = true; message.hidden = false; }
+ };
+ photo.addEventListener('error', fallback);
+ if (photo.complete && !photo.naturalWidth) fallback();
+})();
